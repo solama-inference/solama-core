@@ -18,7 +18,7 @@ Solana mainnet holds the model archive. Every inference experiment below ran loc
 | CORE 61 | Compact sBPF decoder | Reusing temporary memory reduces the job account size. The transfer cost remains. |
 | CORE 62 | Speculative decoding in LiteSVM | A model pass can validate multiple proposals. A mismatch can cost more than sequential generation. |
 | CORE 63 | Authenticated attention state in LiteSVM | The program consumes its previous prediction and checks earlier keys and values against commitments it made itself. |
-| CORE 64 | Four independent prefixes batched in LiteSVM | Each session keeps its own history and vocabulary scores. The weight stream serves all four. |
+| CORE 64 | Three steps in LiteSVM and the first step on private Agave | Each session keeps its own history and vocabulary scores. The weight stream serves all four. |
 
 The following milestones are selected experiments. CORE numbers identify research iterations. V1, V2 and V3 identify model generations.
 
@@ -113,6 +113,8 @@ We tested two ways of reusing one transfer. The [64-prompt study](../experiments
 The [batch experiment](../experiments/batch64) made no guesses. Each weight fragment served four independent prefixes. Reversing the order preserved each session's predictions. Replacing the last prompt left the other three sessions' scores unchanged. The same owner submitted the entire batch. Each run used local test balances.
 
 The observed reduction from 3,186,160 signed transactions to 814,117 applies to the whole batch. Even after batching, the local program used more than three billion serialized bytes for twelve output tokens. Long replies remain expensive.
+
+We deployed the same executable with the standard loader on a fresh loopback validator. All four prompts shared a single pass. The [first-step validator record](../experiments/batch64#replay-the-first-step-on-private-agave) includes 274,995 input instructions, 34 queue drains, one opening and one closure. The validator finalized 275,031 transactions in this job. The test used shortened slots and a single owner. It cannot predict public latency.
 
 ## Next experiments
 

@@ -40,11 +40,11 @@ def run(
     version=60,
     decoder=Audit,
     position_bytes=136112,
+    prepare_job=None,
 ):
     """Check the release capture and optionally execute each signed instruction."""
     started = time.monotonic()
     package = json.loads((experiment / "evidence/agave.json").read_bytes())
-    n = 7
     manifest = package["capture"]
     summary = package["summary"]
     phases = package["events"]
@@ -92,10 +92,15 @@ def run(
         owner == Pubkey.from_string(phases["deployed"]["upgrade_authority"]),
         "authority",
     )
-    ids = PROMPTS[n]
-    audit = decoder(folder, ids, folder / f"ref{n}")
     window = summary["window"]
-    size = 21504 + position_bytes * n + 3840 * window
+    if prepare_job is None:
+        n = 7
+        ids = PROMPTS[n]
+        audit = decoder(folder, ids, folder / f"ref{n}")
+        size = 21504 + position_bytes * n + 3840 * window
+        opening = bytes([0, n, window]) + words(ids)
+    else:
+        audit, size, opening = prepare_job(folder, pins, window)
     require(size == summary["jobBytes"] and 1 <= window <= 128, "size")
     meta = [AccountMeta(job, False, True), AccountMeta(owner, True, True)]
     config = TransactionConfig(
@@ -198,7 +203,7 @@ def run(
                             owner=program,
                         )
                     )
-                    data = bytes([0, n, window]) + words(ids)
+                    data = opening
                     init = Instruction(
                         program, data, [AccountMeta(job, True, True), meta[1]]
                     )

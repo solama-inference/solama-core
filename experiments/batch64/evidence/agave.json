@@ -1,0 +1,122 @@
+{
+  "capture": {
+    "name": "core64-receipts.jsonl.gz",
+    "sha256": "2756456b817c038e5164a63d9df6246c5b1a6c54fca9bb4f56b4223410eb5a62",
+    "bytes": 39540565,
+    "rows": 275031
+  },
+  "summary": {
+    "version": 64,
+    "environment": "Private loopback Agave, normal deployment, no weight accounts",
+    "program": "J4hnNiAbcAKiXZ3RDafV7ZqjB7NnxdxhFnqqmuHjdsCT",
+    "programSHA256": "29877ec697cd6c81289ab7a50b66214cce8560e1db2c7f259df52d706451b665",
+    "genesis": "J21LaiNB2XcsZU8x57rcsNJ4c8HHCyLrEDmq5tWDkTaR",
+    "job": "5r3GGxrVvvhAwqf5SUHFxuyTPxGUDJ4NqAX81GmYHpft",
+    "modelBytesPreloaded": 0,
+    "txs": 275031,
+    "units": 75335586493,
+    "fees": 1375160000,
+    "maxCU": 985202,
+    "maxWire": 4045,
+    "wireBytes": 1052990383,
+    "queued": 34,
+    "drains": 34,
+    "jobBytes": 539520,
+    "window": 64,
+    "rent": 3755950080,
+    "start": 499999999414361240,
+    "lastSlot": 16068,
+    "firstSlot": 55,
+    "openSignature": "2EkZEXrbeVUVHzEScqpQ1os5UH7Lyy2mNwGrpmVxTCd4sUuTa3vPjprxqDT3v141RQcog4tT255H1yp3Hfaj4kyD",
+    "prediction": {
+      "records": 274995,
+      "checkpointHashes": 3592,
+      "predictionScores": 607744,
+      "outputIds": [
+        264,
+        264,
+        374,
+        369
+      ],
+      "scoreSHA256": [
+        "6e66b1ffa9174c26f95dd1e989e468dd7c07fd6e05dba87fe819c802127612f8",
+        "e043fb56fa58014bd458539f57bccf9428113cb989d7cecbbe0d640bc8dd1dcd",
+        "e6442546b70e5970deff78ce827b7a9085435381ec9a5952cd540d6a8f929f21",
+        "f7a179e90a53aff725d9484990dedb4d4a30479dff1102fd6049d2735f4a820d"
+      ],
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "restoredPairs": 0,
+      "positions": 8
+    },
+    "closeSignature": "DkzaMpECKWT2QXFVJskDf98AjzfeCDcsHFyYm5ukeJeJA163pgoKAH7YXr7v7v3B2PxsHXWNFSSnqQeehzLqEiL",
+    "terminalHex": "534c4d413030363433320400040801000002e8aa41080100001e6fae41760100006beba84171010000dcc4d341acacb80a490358fa49d6836ae4f9dc69301dd1aae4a064119ce330902e66d90601",
+    "complete": true,
+    "cursor": 274995,
+    "checkpoints": 3592,
+    "finalized": 275031,
+    "end": 499999998039201240,
+    "wireRoot": "5633ab0c3db7c389a625ce6cab08f762015835fab2b56482121ca0f5fc08b44d",
+    "elapsed": 1037.728
+  },
+  "events": {
+    "start": {
+      "event": "start",
+      "network": "loopback",
+      "genesis": "J21LaiNB2XcsZU8x57rcsNJ4c8HHCyLrEDmq5tWDkTaR",
+      "validator": {
+        "feature-set": 2681577653,
+        "solana-core": "4.4.2"
+      },
+      "cli": "solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)",
+      "program": "J4hnNiAbcAKiXZ3RDafV7ZqjB7NnxdxhFnqqmuHjdsCT",
+      "payer": "7DFNTrbeh7C8PgE4FqHkxJZRhoz7wQz6XExFDsFtcJ42",
+      "program_absent": true,
+      "elf_bytes": 83744,
+      "rent_lamports_by_size": {
+        "36": 1141440,
+        "83789": 584062320
+      },
+      "payer_before_lamports": 500000000000000000
+    },
+    "deployed": {
+      "event": "deployed",
+      "program": "J4hnNiAbcAKiXZ3RDafV7ZqjB7NnxdxhFnqqmuHjdsCT",
+      "programdata": "21VGsnnxf8J3wRynZiq1a1cBKNEYPCh8TWZ1bHSbCw52",
+      "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "upgrade_authority": "7DFNTrbeh7C8PgE4FqHkxJZRhoz7wQz6XExFDsFtcJ42",
+      "deployment_signature": "5L8oCEBos3GcJmRWctgxgdriATXYtAq7EdTQnDyk7eH85SdDMrCeUVbbDgcbVGER9zfaazZTMeH4vf3rnjoFjcf",
+      "slot": 33,
+      "close_authority": "7DFNTrbeh7C8PgE4FqHkxJZRhoz7wQz6XExFDsFtcJ42",
+      "close_recipient": "7DFNTrbeh7C8PgE4FqHkxJZRhoz7wQz6XExFDsFtcJ42",
+      "elapsed_s": 2.083,
+      "sha256": "29877ec697cd6c81289ab7a50b66214cce8560e1db2c7f259df52d706451b665",
+      "dump_sha256": "29877ec697cd6c81289ab7a50b66214cce8560e1db2c7f259df52d706451b665",
+      "program_lamports": 1141440,
+      "programdata_lamports": 584062320,
+      "payer_after_lamports": 499999999414361240,
+      "deploy_delta_lamports": 585638760,
+      "deploy_fee_lamports": 435000,
+      "deployment_transactions": 85,
+      "versions": {
+        "legacy": 85
+      }
+    },
+    "test": {
+      "event": "test",
+      "status": 0
+    },
+    "closed": {
+      "event": "closed",
+      "close_signature": "52rJFNbQZq5nimJqRW9dPwiEwYRChzpJS1hrUkGat4gkJA5z4F6EjWMp2P8BS981kEa5rSQdAMVRbiLmQyKW2yZk",
+      "payer_preclose_lamports": 499999998039201240,
+      "payer_postclose_lamports": 499999998623258560,
+      "test_delta_lamports": 1375160000,
+      "gross_refund_lamports": 584062320,
+      "net_refund_lamports": 584057320,
+      "close_fee_lamports": 5000,
+      "retained_program_lamports": 1141440,
+      "programdata_closed": true,
+      "net_deploy_close_cost_lamports": 1581440
+    }
+  }
+}

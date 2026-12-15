@@ -28,6 +28,7 @@ jobs:
           python3 experiments/batch64/constants.py
           python3 experiments/batch64/verify_serial.py
           python3 experiments/batch64/verify64.py
+          python3 experiments/batch64/verify_capture.py
           rustc --edition 2021 --test experiments/draft62/check_accept.rs -o "$RUNNER_TEMP/check-accept"
           "$RUNNER_TEMP/check-accept" --nocapture
           rustc --edition 2021 --test experiments/context63/test-attention.rs -o "$RUNNER_TEMP/check-attention"

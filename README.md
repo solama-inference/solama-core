@@ -16,6 +16,8 @@ In local LiteSVM we ran four short prompts independently, then packed the same f
 
 Total compute fell by 3.52%. Most of the savings came from transferring the model once per generation step across the four requests. This benchmark measures aggregate work. It leaves the latency of a single request and authorization for separate users open.
 
+We also repeated the **first prediction for each prompt** on an unmodified private Agave validator. The four outputs and all four score digests matched the first LiteSVM step. The [validator capture](experiments/batch64#replay-the-first-step-on-private-agave) covers 275,031 finalized job transactions.
+
 [Reproduce CORE 64](experiments/batch64) · [Check the four baseline jobs](experiments/batch64/BASELINE.md) · [See the 64-prompt study](experiments/drafting-study)
 
 ## Can the program remember an earlier input?

@@ -2,6 +2,7 @@
 
 | Experiment | How to check it |
 | --- | --- |
+| CORE 64 · One step on private Agave | [Rebuild the transaction messages, check all 275,032 signatures and replay the program](experiments/batch64#replay-the-first-step-on-private-agave). |
 | CORE 64 · Independent prompts sharing a weight stream | [Compare the signed local workloads](experiments/batch64#reproduce) and [inspect the serial controls](experiments/batch64/BASELINE.md). |
 | Prompt drafting study | [Recompute the estimates](experiments/drafting-study) from 64 frozen examples, including misses and abstentions. |
 | CORE 63 · Context across two passes | [Reproduce the matched controls](experiments/context63#same-continuation-different-history) |

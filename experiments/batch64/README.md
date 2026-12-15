@@ -90,3 +90,39 @@ python session64.py "$RUN" --replace
 The program SHA-256 must be `29877ec697cd6c81289ab7a50b66214cce8560e1db2c7f259df52d706451b665`. The [Rust tests](src/tests.rs) check 12,869 paired partitions, input bounds, attention against isolated histories and vocabulary projection. The [short signed tests](check64.py) check malformed inputs, duplicate prompts, early continuation and closure, abort refunds, embedding proofs, stale frames and altered weight pages. The smoke run aborts after 10,000 frames and checks the refund.
 
 Preparation generates 17 embedding proofs and four schedules. Use `--positions 4 8` for the batched runs alone. Add `--positions 1 2` in a second invocation to reproduce the [serial baseline](BASELINE.md). Fresh signers change the wire digest and host load affects elapsed time. Compare frame counts, predictions, score hashes, final receipts and account balances across runs.
+
+## Replay the first step on private Agave
+
+The [private validator run](evidence/agave.json) covers **one next token for each of the four prompts**. The 74.45% comparison above covers three steps in LiteSVM. We deployed the same 83,744-byte executable through the standard loader on an isolated Agave 4.4.2 validator. The program began with zero preloaded weight bytes. We used eight ticks per slot to accelerate local testing.
+
+| First step | Measured result |
+| --- | ---: |
+| Input frames | 274,995 |
+| Queue drains | 34 |
+| Opening and closing transactions | 2 |
+| Finalized job transactions | 275,031 |
+| Signatures | 275,032 |
+| Serialized job bytes | 1,052,990,383 |
+| Compute units | 75,335,586,493 |
+| Maximum compute units in one transaction | 985,202 |
+| Largest transaction | 4,045 bytes |
+| Elapsed time including job finalization | 1,037.728 s |
+| Test lamports spent on job signatures | 1,375,160,000 |
+
+All 3,592 intermediate checks passed. The four winning token IDs were `264, 264, 374, 369`. SHA-256 digests of the four vocabulary vectors (607,744 scores) matched the first step of [the local batch](evidence/primary.json). The first two token IDs agree even though the score vectors differ.
+
+The validator job used a queue with 64 entries and a 539,520-byte working account. Closing the job returned the full working balance. Deploying and closing the executable cost a further 440,000 test lamports in fees. Closing ProgramData returned 584,062,320 test lamports and left 1,141,440 in the program account. Deployment transactions are outside the job totals.
+
+### Offline checks
+
+Run `python3 verify_capture.py -v` from this directory for a summary comparison. To check the signatures and re-execute the program, use the environment and build steps above. For this capture alone, `python prepare.py "$MODEL" "$RUN" --positions 8` suffices. The [release attachment](https://github.com/solama-inference/solama-core/releases/download/v0.5.1/core64-receipts.jsonl.gz) contains receipt data. The model must be supplied separately.
+
+```sh
+gh release download v0.5.1 --repo solama-inference/solama-core \
+  --pattern core64-receipts.jsonl.gz --dir "$RUN"
+python audit64.py "$RUN" "$RUN/core64-receipts.jsonl.gz" --replay
+```
+
+The auditor checks the compressed file against SHA-256 `2756456b817c038e5164a63d9df6246c5b1a6c54fca9bb4f56b4223410eb5a62`. It reconstructs signed transaction messages from the model, schedule and recorded blockhashes. It verifies the signatures, instruction ordering, score hashes and closing receipt. With `--replay`, LiteSVM also executes each instruction and compares the returned bytes, compute units, fees and final balances. Replay disables blockhash expiry because the original local ledger has been closed.
+
+The capture supports independent checks of the signed job and its computation. The recorded private slots and finalization status come from the operator's validator. They carry no public consensus guarantee. This test gives no mainnet speed or cost estimate.
