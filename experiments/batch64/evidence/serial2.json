@@ -1,0 +1,77 @@
+{
+  "mode": "LiteSVM",
+  "version": 63,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "program": "13d5d24b722ffe4aebf685f13717f36bc23e8e30ffca0c30de8fe246bcdc440e",
+  "case": 2,
+  "prompt": "The ocean",
+  "capacity": 8,
+  "window": 16,
+  "jobBytes": 355200,
+  "deposit": 2473082880,
+  "total": 796540,
+  "units": 40780320694,
+  "peak": 985426,
+  "fees": 3982705000,
+  "wireBytes": 3151662098,
+  "maxWire": 4045,
+  "restoreCount": 140,
+  "results": [
+    {
+      "inputs": [
+        785,
+        17951
+      ],
+      "checkpointHashes": 898,
+      "predictionScores": 151936,
+      "outputId": 374,
+      "scoreSHA256": "e6442546b70e5970deff78ce827b7a9085435381ec9a5952cd540d6a8f929f21",
+      "scheduleRoot": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266418,
+      "context": 2,
+      "additionalUserIds": [
+        785,
+        17951
+      ],
+      "committedKV": 56
+    },
+    {
+      "inputs": [
+        374
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 279,
+      "scoreSHA256": "236309f5b3ad2cb4bac83fae901fda7271b199a9f42a00beefb57ba772968ef6",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265045,
+      "context": 3,
+      "additionalUserIds": [],
+      "committedKV": 84
+    },
+    {
+      "inputs": [
+        279
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 7772,
+      "scoreSHA256": "3145d995c21ee259c2b84f8f5f14dd34f3abdcdc9316b5fd0348c728a5e3cffc",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265073,
+      "context": 4,
+      "additionalUserIds": [],
+      "committedKV": 112
+    }
+  ],
+  "complete": true,
+  "elapsed": 239.079,
+  "jobRefund": 2473082880,
+  "wireRoot": "83e18f1e5b790d566cae0566f544913992ac2a306ecfd2a3bba97651d1cfd13d",
+  "context": [
+    785,
+    17951,
+    374,
+    279
+  ]
+}

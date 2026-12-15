@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "question-1",
+    "group": "question",
+    "prompt": "Why does ice float?",
+    "ids": [
+      10234,
+      1558,
+      9853,
+      2224,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-2",
+    "group": "question",
+    "prompt": "Can otters swim?",
+    "ids": [
+      6713,
+      14147,
+      5045,
+      16191,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-3",
+    "group": "question",
+    "prompt": "Which planet has rings?",
+    "ids": [
+      23085,
+      11580,
+      702,
+      24544,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-4",
+    "group": "question",
+    "prompt": "Who painted Guernica?",
+    "ids": [
+      15191,
+      23983,
+      4570,
+      932,
+      3001,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-5",
+    "group": "question",
+    "prompt": "Where is Lisbon?",
+    "ids": [
+      9064,
+      374,
+      80701,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-6",
+    "group": "question",
+    "prompt": "How do seeds grow?",
+    "ids": [
+      4340,
+      653,
+      19056,
+      3063,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-7",
+    "group": "question",
+    "prompt": "When is dawn?",
+    "ids": [
+      4498,
+      374,
+      38393,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-8",
+    "group": "question",
+    "prompt": "What does RAM mean?",
+    "ids": [
+      3838,
+      1558,
+      22038,
+      3076,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-9",
+    "group": "question",
+    "prompt": "How deep is the ocean?",
+    "ids": [
+      4340,
+      5538,
+      374,
+      279,
+      17951,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-10",
+    "group": "question",
+    "prompt": "Is glass a liquid?",
+    "ids": [
+      3872,
+      8991,
+      264,
+      14473,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-11",
+    "group": "question",
+    "prompt": "Why do stars twinkle?",
+    "ids": [
+      10234,
+      653,
+      9759,
+      4384,
+      35144,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-12",
+    "group": "question",
+    "prompt": "Which birds cannot fly?",
+    "ids": [
+      23085,
+      19654,
+      4157,
+      11466,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-13",
+    "group": "question",
+    "prompt": "What causes tides?",
+    "ids": [
+      3838,
+      11137,
+      259,
+      3341,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-14",
+    "group": "question",
+    "prompt": "Are diamonds conductors?",
+    "ids": [
+      11526,
+      48051,
+      6786,
+      1087,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-15",
+    "group": "question",
+    "prompt": "What is a leap year?",
+    "ids": [
+      3838,
+      374,
+      264,
+      31471,
+      1042,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-16",
+    "group": "question",
+    "prompt": "How do I sharpen a pencil?",
+    "ids": [
+      4340,
+      653,
+      358,
+      56363,
+      264,
+      46118,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-17",
+    "group": "question",
+    "prompt": "What makes a rainbow?",
+    "ids": [
+      3838,
+      3643,
+      264,
+      47613,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-18",
+    "group": "question",
+    "prompt": "Where does tea grow?",
+    "ids": [
+      9064,
+      1558,
+      15243,
+      3063,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-19",
+    "group": "question",
+    "prompt": "Is it hot? Cold?",
+    "ids": [
+      3872,
+      432,
+      4017,
+      30,
+      23185,
+      30
+    ],
+    "draft": [
+      23185,
+      30
+    ],
+    "proposal": " Cold?"
+  },
+  {
+    "id": "question-20",
+    "group": "question",
+    "prompt": "North or south? Why?",
+    "ids": [
+      25221,
+      476,
+      9806,
+      30,
+      8429,
+      30
+    ],
+    "draft": [
+      8429,
+      30
+    ],
+    "proposal": " Why?"
+  },
+  {
+    "id": "question-21",
+    "group": "question",
+    "prompt": "Copper? Silver? Gold?",
+    "ids": [
+      34,
+      18487,
+      30,
+      14997,
+      30,
+      7421,
+      30
+    ],
+    "draft": [
+      7421
+    ],
+    "proposal": " Gold"
+  },
+  {
+    "id": "question-22",
+    "group": "question",
+    "prompt": "Is coral alive? Why?",
+    "ids": [
+      3872,
+      52003,
+      13675,
+      30,
+      8429,
+      30
+    ],
+    "draft": [
+      8429,
+      30
+    ],
+    "proposal": " Why?"
+  },
+  {
+    "id": "question-23",
+    "group": "question",
+    "prompt": "Will it fit? Will it work?",
+    "ids": [
+      9945,
+      432,
+      4946,
+      30,
+      4841,
+      432,
+      975,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-24",
+    "group": "question",
+    "prompt": "What costs more, paper or glass?",
+    "ids": [
+      3838,
+      7049,
+      803,
+      11,
+      5567,
+      476,
+      8991,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-25",
+    "group": "question",
+    "prompt": "How can I remember names more easily?",
+    "ids": [
+      4340,
+      646,
+      358,
+      6099,
+      5036,
+      803,
+      6707,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-26",
+    "group": "question",
+    "prompt": "How do I fix a squeaky door hinge?",
+    "ids": [
+      4340,
+      653,
+      358,
+      5046,
+      264,
+      31132,
+      28100,
+      6006,
+      75593,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-27",
+    "group": "question",
+    "prompt": "Can you explain the seasons to a child?",
+    "ids": [
+      6713,
+      498,
+      10339,
+      279,
+      15584,
+      311,
+      264,
+      1682,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-28",
+    "group": "question",
+    "prompt": "Which instrument has the lowest pitch in a string quartet?",
+    "ids": [
+      23085,
+      14141,
+      702,
+      279,
+      15457,
+      9649,
+      304,
+      264,
+      914,
+      40276,
+      295,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-29",
+    "group": "question",
+    "prompt": "What time is it in Tokyo when it is noon in Paris?",
+    "ids": [
+      3838,
+      882,
+      374,
+      432,
+      304,
+      26194,
+      979,
+      432,
+      374,
+      37145,
+      304,
+      12095,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-30",
+    "group": "question",
+    "prompt": "What is the difference between a pond and a lake?",
+    "ids": [
+      3838,
+      374,
+      279,
+      6672,
+      1948,
+      264,
+      35570,
+      323,
+      264,
+      21800,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-31",
+    "group": "question",
+    "prompt": "Why does my phone battery drain faster when it is cold?",
+    "ids": [
+      10234,
+      1558,
+      847,
+      4540,
+      11602,
+      23727,
+      10596,
+      979,
+      432,
+      374,
+      9255,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "question-32",
+    "group": "question",
+    "prompt": "How much flour should I use for two loaves of bread?",
+    "ids": [
+      4340,
+      1753,
+      19828,
+      1265,
+      358,
+      990,
+      369,
+      1378,
+      775,
+      4693,
+      315,
+      16002,
+      30
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "copy-1",
+    "group": "copy",
+    "prompt": "id=7\nid=",
+    "ids": [
+      307,
+      28,
+      22,
+      198,
+      307,
+      28
+    ],
+    "draft": [
+      22,
+      198
+    ],
+    "proposal": "7\n"
+  },
+  {
+    "id": "copy-2",
+    "group": "copy",
+    "prompt": "city: Lima\ncity:",
+    "ids": [
+      8926,
+      25,
+      61953,
+      198,
+      8926,
+      25
+    ],
+    "draft": [
+      61953,
+      198
+    ],
+    "proposal": " Lima\n"
+  },
+  {
+    "id": "copy-3",
+    "group": "copy",
+    "prompt": "key=red\nkey=",
+    "ids": [
+      792,
+      28,
+      1151,
+      198,
+      792,
+      28
+    ],
+    "draft": [
+      1151,
+      198
+    ],
+    "proposal": "red\n"
+  },
+  {
+    "id": "copy-4",
+    "group": "copy",
+    "prompt": "tag: A\ntag:",
+    "ids": [
+      4578,
+      25,
+      362,
+      198,
+      4578,
+      25
+    ],
+    "draft": [
+      362,
+      198
+    ],
+    "proposal": " A\n"
+  },
+  {
+    "id": "copy-5",
+    "group": "copy",
+    "prompt": "cat -> cat\ndog ->",
+    "ids": [
+      4616,
+      1464,
+      8251,
+      198,
+      18457,
+      1464
+    ],
+    "draft": [
+      8251,
+      198
+    ],
+    "proposal": " cat\n"
+  },
+  {
+    "id": "copy-6",
+    "group": "copy",
+    "prompt": "a=a;b=",
+    "ids": [
+      64,
+      24239,
+      54933,
+      28
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "copy-7",
+    "group": "copy",
+    "prompt": "x:one\ny:",
+    "ids": [
+      87,
+      25,
+      603,
+      198,
+      88,
+      25
+    ],
+    "draft": [
+      603,
+      198
+    ],
+    "proposal": "one\n"
+  },
+  {
+    "id": "copy-8",
+    "group": "copy",
+    "prompt": "Q: yes\nQ:",
+    "ids": [
+      48,
+      25,
+      9834,
+      198,
+      48,
+      25
+    ],
+    "draft": [
+      9834,
+      198
+    ],
+    "proposal": " yes\n"
+  },
+  {
+    "id": "copy-9",
+    "group": "copy",
+    "prompt": "name=Kim\nname=",
+    "ids": [
+      606,
+      28,
+      48336,
+      198,
+      606,
+      28
+    ],
+    "draft": [
+      48336,
+      198
+    ],
+    "proposal": "Kim\n"
+  },
+  {
+    "id": "copy-10",
+    "group": "copy",
+    "prompt": "k:1\nk:",
+    "ids": [
+      74,
+      25,
+      16,
+      198,
+      74,
+      25
+    ],
+    "draft": [
+      16,
+      198
+    ],
+    "proposal": "1\n"
+  },
+  {
+    "id": "copy-11",
+    "group": "copy",
+    "prompt": "A: left B: right A:",
+    "ids": [
+      32,
+      25,
+      2115,
+      425,
+      25,
+      1290,
+      362,
+      25
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "copy-12",
+    "group": "copy",
+    "prompt": "blue=blue green=",
+    "ids": [
+      12203,
+      28,
+      12203,
+      6176,
+      28
+    ],
+    "draft": [
+      12203,
+      6176
+    ],
+    "proposal": "blue green"
+  },
+  {
+    "id": "copy-13",
+    "group": "copy",
+    "prompt": "Copy: pear\nCopy:",
+    "ids": [
+      12106,
+      25,
+      37690,
+      198,
+      12106,
+      25
+    ],
+    "draft": [
+      37690,
+      198
+    ],
+    "proposal": " pear\n"
+  },
+  {
+    "id": "copy-14",
+    "group": "copy",
+    "prompt": "echo ring\necho",
+    "ids": [
+      3047,
+      10058,
+      198,
+      3047
+    ],
+    "draft": [
+      10058,
+      198
+    ],
+    "proposal": " ring\n"
+  },
+  {
+    "id": "copy-15",
+    "group": "copy",
+    "prompt": "Input: west\nOutput: west\nInput: east\nOutput:",
+    "ids": [
+      2505,
+      25,
+      9710,
+      198,
+      5097,
+      25,
+      9710,
+      198,
+      2505,
+      25,
+      10984,
+      198,
+      5097,
+      25
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "copy-16",
+    "group": "copy",
+    "prompt": "Repeat exactly the following text: quiet mountains",
+    "ids": [
+      38718,
+      6896,
+      279,
+      2701,
+      1467,
+      25,
+      11340,
+      23501
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "repeat-1",
+    "group": "repeat",
+    "prompt": "A B A B A B",
+    "ids": [
+      32,
+      425,
+      362,
+      425,
+      362,
+      425
+    ],
+    "draft": [
+      362,
+      425
+    ],
+    "proposal": " A B"
+  },
+  {
+    "id": "repeat-2",
+    "group": "repeat",
+    "prompt": "red blue red blue red blue",
+    "ids": [
+      1151,
+      6303,
+      2518,
+      6303,
+      2518,
+      6303
+    ],
+    "draft": [
+      2518,
+      6303
+    ],
+    "proposal": " red blue"
+  },
+  {
+    "id": "repeat-3",
+    "group": "repeat",
+    "prompt": "tick tock tick tock",
+    "ids": [
+      34155,
+      311,
+      377,
+      9341,
+      311,
+      377
+    ],
+    "draft": [
+      9341,
+      311
+    ],
+    "proposal": " tick to"
+  },
+  {
+    "id": "repeat-4",
+    "group": "repeat",
+    "prompt": "go go go go",
+    "ids": [
+      3346,
+      728,
+      728,
+      728
+    ],
+    "draft": [
+      728,
+      728
+    ],
+    "proposal": " go go"
+  },
+  {
+    "id": "repeat-5",
+    "group": "repeat",
+    "prompt": "0 0 0 0",
+    "ids": [
+      15,
+      220,
+      15,
+      220,
+      15,
+      220,
+      15
+    ],
+    "draft": [
+      220
+    ],
+    "proposal": " "
+  },
+  {
+    "id": "repeat-6",
+    "group": "repeat",
+    "prompt": "cat dog cat dog",
+    "ids": [
+      4616,
+      5562,
+      8251,
+      5562
+    ],
+    "draft": [
+      8251,
+      5562
+    ],
+    "proposal": " cat dog"
+  },
+  {
+    "id": "repeat-7",
+    "group": "repeat",
+    "prompt": "la la la la la",
+    "ids": [
+      4260,
+      1187,
+      1187,
+      1187,
+      1187
+    ],
+    "draft": [
+      1187,
+      1187
+    ],
+    "proposal": " la la"
+  },
+  {
+    "id": "repeat-8",
+    "group": "repeat",
+    "prompt": "yes no yes no yes no",
+    "ids": [
+      9693,
+      902,
+      9834,
+      902,
+      9834,
+      902
+    ],
+    "draft": [
+      9834,
+      902
+    ],
+    "proposal": " yes no"
+  },
+  {
+    "id": "repeat-9",
+    "group": "repeat",
+    "prompt": "sun\nmoon\nsun\n",
+    "ids": [
+      39519,
+      198,
+      67269,
+      198,
+      39519,
+      198
+    ],
+    "draft": [
+      67269,
+      198
+    ],
+    "proposal": "moon\n"
+  },
+  {
+    "id": "repeat-10",
+    "group": "repeat",
+    "prompt": "x-y-x-y-",
+    "ids": [
+      87,
+      12034,
+      6558,
+      12034,
+      12
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "repeat-11",
+    "group": "repeat",
+    "prompt": "ha! ha! ha!",
+    "ids": [
+      4223,
+      0,
+      6386,
+      0,
+      6386,
+      0
+    ],
+    "draft": [
+      6386,
+      0
+    ],
+    "proposal": " ha!"
+  },
+  {
+    "id": "repeat-12",
+    "group": "repeat",
+    "prompt": "one two three one two",
+    "ids": [
+      603,
+      1378,
+      2326,
+      825,
+      1378
+    ],
+    "draft": [
+      2326,
+      825
+    ],
+    "proposal": " three one"
+  },
+  {
+    "id": "repeat-13",
+    "group": "repeat",
+    "prompt": "2 4 2 4",
+    "ids": [
+      17,
+      220,
+      19,
+      220,
+      17,
+      220,
+      19
+    ],
+    "draft": [
+      220
+    ],
+    "proposal": " "
+  },
+  {
+    "id": "repeat-14",
+    "group": "repeat",
+    "prompt": "north south east north south",
+    "ids": [
+      61895,
+      9806,
+      10984,
+      10200,
+      9806
+    ],
+    "draft": [
+      10984,
+      10200
+    ],
+    "proposal": " east north"
+  },
+  {
+    "id": "repeat-15",
+    "group": "repeat",
+    "prompt": "cup, bowl, cup, bowl,",
+    "ids": [
+      36665,
+      11,
+      19212,
+      11,
+      10525,
+      11,
+      19212,
+      11
+    ],
+    "draft": [],
+    "proposal": ""
+  },
+  {
+    "id": "repeat-16",
+    "group": "repeat",
+    "prompt": "spring summer autumn winter spring summer autumn winter",
+    "ids": [
+      29223,
+      7324,
+      41674,
+      12406,
+      10464,
+      7324,
+      41674,
+      12406
+    ],
+    "draft": [],
+    "proposal": ""
+  }
+]

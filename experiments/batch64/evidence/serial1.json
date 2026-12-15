@@ -1,0 +1,77 @@
+{
+  "mode": "LiteSVM",
+  "version": 63,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "program": "13d5d24b722ffe4aebf685f13717f36bc23e8e30ffca0c30de8fe246bcdc440e",
+  "case": 1,
+  "prompt": "Bitcoin is",
+  "capacity": 8,
+  "window": 16,
+  "jobBytes": 355200,
+  "deposit": 2473082880,
+  "total": 796540,
+  "units": 40828150761,
+  "peak": 984894,
+  "fees": 3982705000,
+  "wireBytes": 3151662098,
+  "maxWire": 4045,
+  "restoreCount": 140,
+  "results": [
+    {
+      "inputs": [
+        48287,
+        374
+      ],
+      "checkpointHashes": 898,
+      "predictionScores": 151936,
+      "outputId": 264,
+      "scoreSHA256": "e043fb56fa58014bd458539f57bccf9428113cb989d7cecbbe0d640bc8dd1dcd",
+      "scheduleRoot": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266418,
+      "context": 2,
+      "additionalUserIds": [
+        48287,
+        374
+      ],
+      "committedKV": 56
+    },
+    {
+      "inputs": [
+        264
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 7377,
+      "scoreSHA256": "0e05f7bb24c12ec2f328dbebce7d7c121ff404d876dfba95bfeede127b984dac",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265045,
+      "context": 3,
+      "additionalUserIds": [],
+      "committedKV": 84
+    },
+    {
+      "inputs": [
+        7377
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 11413,
+      "scoreSHA256": "086b4b049ec2b6c72b7490db543e565ed20512f3f59648c574798da8710113f4",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265073,
+      "context": 4,
+      "additionalUserIds": [],
+      "committedKV": 112
+    }
+  ],
+  "complete": true,
+  "elapsed": 236.01,
+  "jobRefund": 2473082880,
+  "wireRoot": "82dd836a50f516d5129cb55a2c9c2b5a4c4a4729c90f104f1f976118c38795ab",
+  "context": [
+    48287,
+    374,
+    264,
+    7377
+  ]
+}

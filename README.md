@@ -8,6 +8,16 @@
 
 Solana mainnet holds the [V3 model archive](https://solama.tech). All inference experiments here ran locally. The faster chat prototype uses a modified runtime and is outside these benchmarks.
 
+## Can four requests share one weight transfer?
+
+In local LiteSVM we ran four short prompts independently, then packed the same four prompts into a single job. The program kept separate attention histories and selected three successive tokens for each prompt. **Batching reduced the total number of signed transactions by 74.45%.** All 12 predictions and all 1,823,232 output scores matched.
+
+![Four independent runs used 3,186,160 signed transactions. The same workload in one batch used 814,117.](experiments/batch64/batch.svg)
+
+Total compute fell by 3.52%. Most of the savings came from transferring the model once per generation step across the four requests. This benchmark measures aggregate work. It leaves the latency of a single request and authorization for separate users open.
+
+[Reproduce CORE 64](experiments/batch64) · [Check the four baseline jobs](experiments/batch64/BASELINE.md) · [See the 64-prompt study](experiments/drafting-study)
+
 ## Can the program remember an earlier input?
 
 We changed one word in a five-token prefix. Both runs predicted the same next token, ` is`. We then sent the same continuation instruction with no new user tokens. The program checked the earlier attention state and predicted ` Paris` in one run and ` Tokyo` in the other.

@@ -1,0 +1,77 @@
+{
+  "mode": "LiteSVM",
+  "version": 63,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "program": "13d5d24b722ffe4aebf685f13717f36bc23e8e30ffca0c30de8fe246bcdc440e",
+  "case": 0,
+  "prompt": "Gravity is",
+  "capacity": 8,
+  "window": 16,
+  "jobBytes": 355200,
+  "deposit": 2473082880,
+  "total": 796540,
+  "units": 40786777796,
+  "peak": 985095,
+  "fees": 3982705000,
+  "wireBytes": 3151662098,
+  "maxWire": 4045,
+  "restoreCount": 140,
+  "results": [
+    {
+      "inputs": [
+        38409,
+        374
+      ],
+      "checkpointHashes": 898,
+      "predictionScores": 151936,
+      "outputId": 264,
+      "scoreSHA256": "6e66b1ffa9174c26f95dd1e989e468dd7c07fd6e05dba87fe819c802127612f8",
+      "scheduleRoot": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266418,
+      "context": 2,
+      "additionalUserIds": [
+        38409,
+        374
+      ],
+      "committedKV": 56
+    },
+    {
+      "inputs": [
+        264
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 5344,
+      "scoreSHA256": "9d0c2a5d656b530aef4079374119e54329a4bbb81469dd732ead9b2b7b51debb",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265045,
+      "context": 3,
+      "additionalUserIds": [],
+      "committedKV": 84
+    },
+    {
+      "inputs": [
+        5344
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 429,
+      "scoreSHA256": "45902e4f819245e9f5b6a48eacd77879c4864083d1e5ea2c574c41bbcbbdd00d",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265073,
+      "context": 4,
+      "additionalUserIds": [],
+      "committedKV": 112
+    }
+  ],
+  "complete": true,
+  "elapsed": 251.178,
+  "jobRefund": 2473082880,
+  "wireRoot": "fac93c830c479618d7939ed0697a18c1df272a99b85682eb5b9b864a755099eb",
+  "context": [
+    38409,
+    374,
+    264,
+    5344
+  ]
+}

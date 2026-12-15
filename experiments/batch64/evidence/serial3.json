@@ -1,0 +1,77 @@
+{
+  "mode": "LiteSVM",
+  "version": 63,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "program": "13d5d24b722ffe4aebf685f13717f36bc23e8e30ffca0c30de8fe246bcdc440e",
+  "case": 3,
+  "prompt": "CPU stands",
+  "capacity": 8,
+  "window": 16,
+  "jobBytes": 355200,
+  "deposit": 2473082880,
+  "total": 796540,
+  "units": 40819218259,
+  "peak": 984985,
+  "fees": 3982705000,
+  "wireBytes": 3151662098,
+  "maxWire": 4045,
+  "restoreCount": 140,
+  "results": [
+    {
+      "inputs": [
+        31615,
+        13352
+      ],
+      "checkpointHashes": 898,
+      "predictionScores": 151936,
+      "outputId": 369,
+      "scoreSHA256": "f7a179e90a53aff725d9484990dedb4d4a30479dff1102fd6049d2735f4a820d",
+      "scheduleRoot": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266418,
+      "context": 2,
+      "additionalUserIds": [
+        31615,
+        13352
+      ],
+      "committedKV": 56
+    },
+    {
+      "inputs": [
+        369
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 30743,
+      "scoreSHA256": "d88e9fbb8a35f8a4afa8b59d36b8fc4400f63c976f5e522ac8563b66fe384601",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265045,
+      "context": 3,
+      "additionalUserIds": [],
+      "committedKV": 84
+    },
+    {
+      "inputs": [
+        30743
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 624,
+      "scoreSHA256": "0329c4bd996d2dc6806033b2a4f43c9c5576a69cf1573179972f07dccd65d80f",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265073,
+      "context": 4,
+      "additionalUserIds": [],
+      "committedKV": 112
+    }
+  ],
+  "complete": true,
+  "elapsed": 237.516,
+  "jobRefund": 2473082880,
+  "wireRoot": "3e452a86be567d0788b04dee5dab2f05df07a8c8c3cfabca6467f6643217540b",
+  "context": [
+    31615,
+    13352,
+    369,
+    30743
+  ]
+}

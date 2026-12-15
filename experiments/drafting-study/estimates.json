@@ -1,0 +1,122 @@
+{
+  "all": {
+    "prompts": 64,
+    "priced": 56,
+    "tooLong": 8,
+    "noRoom": 7,
+    "abstain": 20,
+    "attempts": 29,
+    "full": 9,
+    "partial": 0,
+    "firstMiss": 20,
+    "proposedTokens": 55,
+    "matchedTokens": 16,
+    "targetTokens": 150,
+    "firstMissOverheadTx": 55770,
+    "firstMissOverheadTestLamports": 278850000,
+    "pricedCost": {
+      "serialTx": 40930339,
+      "proposalTx": 36630536,
+      "serialTestLamports": 204651975000,
+      "proposalTestLamports": 183152960000,
+      "reducedPct": 10.505
+    },
+    "attemptedCost": {
+      "serialTx": 22940822,
+      "proposalTx": 18641019,
+      "serialTestLamports": 114704255000,
+      "proposalTestLamports": 93205240000,
+      "reducedPct": 18.743
+    }
+  },
+  "question": {
+    "prompts": 32,
+    "priced": 25,
+    "tooLong": 7,
+    "noRoom": 3,
+    "abstain": 18,
+    "attempts": 4,
+    "full": 0,
+    "partial": 0,
+    "firstMiss": 4,
+    "proposedTokens": 7,
+    "matchedTokens": 0,
+    "targetTokens": 67,
+    "firstMissOverheadTx": 10010,
+    "firstMissOverheadTestLamports": 50050000,
+    "pricedCost": {
+      "serialTx": 18271653,
+      "proposalTx": 18281663,
+      "serialTestLamports": 91358390000,
+      "proposalTestLamports": 91408440000,
+      "reducedPct": -0.055
+    },
+    "attemptedCost": {
+      "serialTx": 3010637,
+      "proposalTx": 3020647,
+      "serialTestLamports": 15053205000,
+      "proposalTestLamports": 15103255000,
+      "reducedPct": -0.332
+    }
+  },
+  "copy": {
+    "prompts": 16,
+    "priced": 15,
+    "tooLong": 1,
+    "noRoom": 2,
+    "abstain": 1,
+    "attempts": 12,
+    "full": 2,
+    "partial": 0,
+    "firstMiss": 10,
+    "proposedTokens": 24,
+    "matchedTokens": 4,
+    "targetTokens": 41,
+    "firstMissOverheadTx": 28600,
+    "firstMissOverheadTestLamports": 143000000,
+    "pricedCost": {
+      "serialTx": 11197562,
+      "proposalTx": 10134768,
+      "serialTestLamports": 55987885000,
+      "proposalTestLamports": 50673915000,
+      "reducedPct": 9.491
+    },
+    "attemptedCost": {
+      "serialTx": 9835455,
+      "proposalTx": 8772661,
+      "serialTestLamports": 49177335000,
+      "proposalTestLamports": 43863365000,
+      "reducedPct": 10.806
+    }
+  },
+  "repeat": {
+    "prompts": 16,
+    "priced": 16,
+    "tooLong": 0,
+    "noRoom": 2,
+    "abstain": 1,
+    "attempts": 13,
+    "full": 7,
+    "partial": 0,
+    "firstMiss": 6,
+    "proposedTokens": 24,
+    "matchedTokens": 12,
+    "targetTokens": 42,
+    "firstMissOverheadTx": 17160,
+    "firstMissOverheadTestLamports": 85800000,
+    "pricedCost": {
+      "serialTx": 11461124,
+      "proposalTx": 8214105,
+      "serialTestLamports": 57305700000,
+      "proposalTestLamports": 41070605000,
+      "reducedPct": 28.331
+    },
+    "attemptedCost": {
+      "serialTx": 10094730,
+      "proposalTx": 6847711,
+      "serialTestLamports": 50473715000,
+      "proposalTestLamports": 34238620000,
+      "reducedPct": 32.165
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "mode": "LiteSVM",
+  "version": 64,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "program": "29877ec697cd6c81289ab7a50b66214cce8560e1db2c7f259df52d706451b665",
+  "window": 16,
+  "jobBytes": 355200,
+  "deposit": 2473082880,
+  "order": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "total": 814117,
+  "peak": 985433,
+  "units": 157461565851,
+  "fees": 4070590000,
+  "wireBytes": 3157178943,
+  "maxWire": 4045,
+  "results": [
+    {
+      "records": 274995,
+      "checkpointHashes": 3592,
+      "predictionScores": 607744,
+      "outputIds": [
+        369,
+        374,
+        264,
+        264
+      ],
+      "scoreSHA256": [
+        "f7a179e90a53aff725d9484990dedb4d4a30479dff1102fd6049d2735f4a820d",
+        "e6442546b70e5970deff78ce827b7a9085435381ec9a5952cd540d6a8f929f21",
+        "e043fb56fa58014bd458539f57bccf9428113cb989d7cecbbe0d640bc8dd1dcd",
+        "6e66b1ffa9174c26f95dd1e989e468dd7c07fd6e05dba87fe819c802127612f8"
+      ],
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "restoredPairs": 0,
+      "positions": 8
+    },
+    {
+      "records": 269503,
+      "checkpointHashes": 1796,
+      "predictionScores": 607744,
+      "outputIds": [
+        30743,
+        279,
+        7377,
+        5344
+      ],
+      "scoreSHA256": [
+        "d88e9fbb8a35f8a4afa8b59d36b8fc4400f63c976f5e522ac8563b66fe384601",
+        "236309f5b3ad2cb4bac83fae901fda7271b199a9f42a00beefb57ba772968ef6",
+        "0e05f7bb24c12ec2f328dbebce7d7c121ff404d876dfba95bfeede127b984dac",
+        "9d0c2a5d656b530aef4079374119e54329a4bbb81469dd732ead9b2b7b51debb"
+      ],
+      "scheduleRoot": "2aaf21ef87cdc35368ba0e8823b5dfeb6a3d1f8db027fde7c326a87659fd38b6",
+      "restoredPairs": 224,
+      "positions": 4
+    },
+    {
+      "records": 269615,
+      "checkpointHashes": 1796,
+      "predictionScores": 607744,
+      "outputIds": [
+        624,
+        7772,
+        11413,
+        429
+      ],
+      "scoreSHA256": [
+        "0329c4bd996d2dc6806033b2a4f43c9c5576a69cf1573179972f07dccd65d80f",
+        "3145d995c21ee259c2b84f8f5f14dd34f3abdcdc9316b5fd0348c728a5e3cffc",
+        "086b4b049ec2b6c72b7490db543e565ed20512f3f59648c574798da8710113f4",
+        "45902e4f819245e9f5b6a48eacd77879c4864083d1e5ea2c574c41bbcbbdd00d"
+      ],
+      "scheduleRoot": "2aaf21ef87cdc35368ba0e8823b5dfeb6a3d1f8db027fde7c326a87659fd38b6",
+      "restoredPairs": 336,
+      "positions": 4
+    }
+  ],
+  "controls": [
+    "wrong session"
+  ],
+  "complete": true,
+  "elapsed": 475.553,
+  "jobRefund": 2473082880,
+  "wireRoot": "c3451a6a04fc949924e15cccb821405b0283d13a421ef9c6aeb55f2cc368ec4f",
+  "terminal": "534c4d4130303634216c0c0004700200005cc5c3415c1e0000fe62a741952c0000cdbaba41ad0100007dbec24103b11c7d6d69d8373219897c3484d77d4c72d093d3080b4c31bdf1d43dfae65501"
+}

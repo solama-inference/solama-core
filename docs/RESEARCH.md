@@ -18,6 +18,7 @@ Solana mainnet holds the model archive. Every inference experiment below ran loc
 | CORE 61 | Compact sBPF decoder | Reusing temporary memory reduces the job account size. The transfer cost remains. |
 | CORE 62 | Speculative decoding in LiteSVM | A model pass can validate multiple proposals. A mismatch can cost more than sequential generation. |
 | CORE 63 | Authenticated attention state in LiteSVM | The program consumes its previous prediction and checks earlier keys and values against commitments it made itself. |
+| CORE 64 | Four independent prefixes batched in LiteSVM | Each session keeps its own history and vocabulary scores. The weight stream serves all four. |
 
 The following milestones are selected experiments. CORE numbers identify research iterations. V1, V2 and V3 identify model generations.
 
@@ -104,6 +105,14 @@ The [Lean theorem](../experiments/draft62/Accept62.lean) covers that acceptance 
 The [context tests](../experiments/context63) pass prior attention vectors back to the program one layer at a time. Each supplied pair must match a digest at the expected layer and absolute token position. In the 15-position experiment the program restored 196 pairs, produced two predictions and matched 303,872 reference scores. The second pass still required another transfer of the model.
 
 In the [paired control](../experiments/context63#same-continuation-different-history), the earlier country changed but the previous winner and continuation instruction remained the same. Every score matched the sequential reference. The client must retain or retrieve the original attention vectors. A digest can check a missing vector once it is supplied, but cannot reconstruct it.
+
+## CORE 64 · When sharing a pass helps
+
+We tested two ways of reusing one transfer. The [64-prompt study](../experiments/drafting-study) froze a prompt-copying rule before scoring. It helped repetitive text. On everyday questions, every attempted draft failed at its first token. Counting recovery increased the estimated transaction count by 0.055% across the 25 eligible questions.
+
+The [batch experiment](../experiments/batch64) made no guesses. Each weight fragment served four independent prefixes. Reversing the order preserved each session's predictions. Replacing the last prompt left the other three sessions' scores unchanged. The same owner submitted the entire batch. Each run used local test balances.
+
+The observed reduction from 3,186,160 signed transactions to 814,117 applies to the whole batch. Even after batching, the local program used more than three billion serialized bytes for twelve output tokens. Long replies remain expensive.
 
 ## Next experiments
 
