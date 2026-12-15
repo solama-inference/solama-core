@@ -25,7 +25,7 @@ if (args.length === 1 && args[0] === '--help') {
       console.log('The following totals come from the bundled summary. Use --capture for a full audit.');
     }
     const fmt = n => n.toLocaleString('en-US');
-    console.log('“Say blue.” → “Blue.”     “Repeat.” → “Blue.”');
+    console.log('Qwen2.5-1.5B-Instruct · 28 layers · 27 input positions · 6 predictions');
     console.log(fmt(result.transactions) + ' transactions · ' + fmt(result.signatures) + ' signatures');
     console.log(fmt(result.scores) + ' scores · ' + fmt(result.checkpoints) + ' checkpoint hashes');
     console.log(fmt(result.computeUnits) + ' compute units · ' + fmt(result.peakCU) + ' peak');

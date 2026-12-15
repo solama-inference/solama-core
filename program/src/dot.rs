@@ -55,7 +55,10 @@ fn dot4(w: &[u8], a: &Act, p: &Packed) -> f32 {
     group!(5);
     group!(6);
     group!(7);
-    (half(u16at(w, 0)) * a.scale) * (sum as f32) - (half(u16at(w, 2)) * a.scale) * (sub as f32)
+    fa(
+        fm(fm(half(u16at(w, 0)), a.scale), sum as f32),
+        -fm(fm(half(u16at(w, 2)), a.scale), sub as f32),
+    )
 }
 
 #[inline(always)]
@@ -99,5 +102,5 @@ fn dot6(w: &[u8], a: &Act, p: &Packed) -> f32 {
     group!(13);
     group!(14);
     group!(15);
-    (half(u16at(w, 208)) * a.scale) * (sum as f32)
+    fm(fm(half(u16at(w, 208)), a.scale), sum as f32)
 }

@@ -16,6 +16,7 @@ const PARAMS: usize = 20480;
 const ROW: usize = 2048;
 const STRIDE: usize = 28 * ROW;
 include!("kernel.rs");
+include!("../generated/config.rs");
 const BASE: usize = HEAD + PARAMS + size_of::<Job>();
 #[repr(C)]
 struct State {
@@ -200,7 +201,7 @@ fn pulse(
         return 14;
     }
     let n = u32at(bank, a);
-    if !(44..=147288).contains(&n) || a + n + 4 > bank.len() {
+    if !(44..=154394).contains(&n) || a + n + 4 > bank.len() {
         return 15;
     }
     let p = &bank[a + 4..a + 4 + n];
@@ -270,7 +271,7 @@ fn pulse(
             }
             length = 28 + 4 * count;
             if last {
-                if h.seen != 151936 || p[..32] != [0; 32] || h.step != 11545 {
+                if h.seen != 151936 || p[..32] != [0; 32] || h.step != FINAL_PAGE {
                     return 20;
                 }
                 // This is the only assignment to a generated token. The next

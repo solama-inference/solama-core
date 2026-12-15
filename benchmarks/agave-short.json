@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "replay": true,
+  "program": "D2dQeGAnpN9FkENW4DGyFYsC34yJZDGmVKYgRec42yn",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "genesis": "F6RWgsKcKi5VyJrDdrzfqK3gBZg1BuMFhTKKXDJdrd3A",
+  "version": "4.4.2",
+  "ticks": 8,
+  "positions": 2,
+  "turns": 1,
+  "predictions": 1,
+  "generated": [
+    374
+  ],
+  "text": " is",
+  "transactions": 16855,
+  "signatures": 16856,
+  "pulses": 16853,
+  "fees": 84280000,
+  "cu": 19595258747,
+  "peak": 1310110,
+  "slotMin": 12,
+  "slotMax": 1423,
+  "scores": 151936,
+  "checkpoints": 1122,
+  "wireBytes": 4753182,
+  "wireRoot": "31ff27c55a496a600d7b6087a2796c9439e97aef23586c636ed965973b5adca3",
+  "receiptRoot": "898572a88cba064cd6a83def3ee0353ab256cf425cd66c99e43d0a7e203b2678",
+  "code": "0314cf67a465b7817dfa4c1bacd41052686e01e14e941fe86e21ca8a0785d449",
+  "bankCount": 1344,
+  "bankBytes": 1111695536,
+  "bankDeposits": 7738598273280,
+  "elapsed": 93.241,
+  "request": {
+    "prompt": "Deep learning",
+    "count": 1
+  },
+  "environment": "Private Agave test validator, genesis weight accounts",
+  "feeUnit": "test lamports"
+}

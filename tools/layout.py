@@ -17,9 +17,9 @@ MODEL_HASH = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
 MODEL_BYTES = 1_117_320_736
 VOCAB = 151_936
 D, F = 1536, 8960
-PAGE_LIMIT = 147_288
+PAGE_LIMIT = 154_394
 EMBED_HASH = "07c035c82e1d62813dda5e159c514ae3efdfb9f1ab3ab9d834751da2ff3ede8c"
-PAGE_ROOT = "1bd2fafac4feded1c7a232d1426b18f01ab183c77c491b93f06aa3861c9551c4"
+PAGE_ROOT = "734348b998e4f548825e090f4facbba94c3f6b0f3bb96737539135c5eca75083"
 ROTARY_HASH = "144f30216279e9be2dd0f406c68cead86fdbe8bba34cd758531cf78f4cafe7fe"
 
 
@@ -89,11 +89,8 @@ def pages(model, tensors):
         unit = 144 if kind == 12 else 210
         row = unit * (width // 256)
         # Batch sizes were selected by measuring the compiled sBPF kernel.
-        stride = 104 if kind == 12 else 76
-        if stage == 19:
-            stride = 18 if kind == 12 else 14
-        elif stage == 22:
-            stride = 116
+        stride = {3: 136, 4: 128, 5: 110 if kind == 14 else 128, 11: 136,
+                  15: 136, 16: 136, 19: 21 if kind == 14 else 22, 22: 116}[stage]
         for j in range(0, rows, stride):
             n = min(stride, rows - j)
             add(layer, stage, j, n, unit, (offset + row*j, row*n), j+n == rows)
@@ -122,7 +119,7 @@ def pages(model, tensors):
         add(layer, 14, 0, 6)
         matrix(layer, 15, prefix + "ffn_gate.weight", F, D)
         matrix(layer, 16, prefix + "ffn_up.weight", F, D)
-        split(layer, 17, F, 240)
+        split(layer, 17, F, 352)
         split(layer, 18, 35, 18)
         matrix(layer, 19, prefix + "ffn_down.weight", D, F)
         add(layer, 20, 0, D)
@@ -154,7 +151,7 @@ def build(model, materialize):
         link = sha256(page).digest()
         if materialize:
             batch.append(page)
-    require(link.hex() == PAGE_ROOT and len(desc) == 11545, "schedule commitment")
+    require(link.hex() == PAGE_ROOT and len(desc) == 9081, "schedule commitment")
     if not materialize:
         return table, link, len(desc)
     groups, buf, ops = [], bytearray(), []

@@ -17,3 +17,7 @@ jobs:
       - run: node --test
       - run: node verify.mjs
       - run: python3 -m py_compile tools/layout.py tools/run.py
+      - name: Check decoder arithmetic against native binary32
+        run: |
+          rustc --edition 2021 -O -C overflow-checks=yes tools/check_math.rs -o "$RUNNER_TEMP/check-math"
+          "$RUNNER_TEMP/check-math"

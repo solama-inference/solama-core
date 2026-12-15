@@ -1,4 +1,4 @@
-// Qwen2.5 V3 decoder. The arithmetic follows the CORE 47 model reference.
+// Qwen2.5 V3 decoder. The dot-product helpers retain binary32 operation order.
 const D: usize = 1536;
 const KV: usize = 256;
 const F: usize = 8960;
@@ -169,14 +169,14 @@ fn rms(j: &mut Job, lo: usize, n: usize) {
     }
 }
 #[inline(never)]
-fn pack(j: &mut Job, stage: u8, b: usize, params:&[u8]) {
+fn pack(j: &mut Job, stage: u8, b: usize, params: &[u8]) {
     let mut values = [0f32; 256];
     let mut peak = 0.0f32;
     for k in 0..256 {
         let i = b * 256 + k;
         let x = match stage {
-            2 => j.x[i] * j.scale * constant(params,i),
-            14 => j.x[i] * j.scale * constant(params,D + i),
+            2 => j.x[i] * j.scale * constant(params, i),
+            14 => j.x[i] * j.scale * constant(params, D + i),
             10 => j.y[i],
             _ => j.up[i],
         };
@@ -210,9 +210,10 @@ fn pack(j: &mut Job, stage: u8, b: usize, params:&[u8]) {
         }
     }
 }
+include!("fast.rs");
 include!("dot.rs");
 #[inline(never)]
-fn linear(j: &mut Job, stage: u8, page: &[u8], lo: usize, n: usize, unit:usize) {
+fn linear(j: &mut Job, stage: u8, page: &[u8], lo: usize, n: usize, unit: usize) {
     let t = j.pos as usize;
     let out: &mut [f32] = match stage {
         3 => &mut j.q,
@@ -229,18 +230,21 @@ fn linear(j: &mut Job, stage: u8, page: &[u8], lo: usize, n: usize, unit:usize) 
         let mut v = 0.0;
         for (i, a) in j.a[..blocks].iter().enumerate() {
             let w = &page[at..at + unit];
-            v += if unit == 144 {
-                dot4(w, a, &j.packed[i])
-            } else {
-                dot6(w, a, &j.packed[i])
-            };
+            v = fa(
+                v,
+                if unit == 144 {
+                    dot4(w, a, &j.packed[i])
+                } else {
+                    dot6(w, a, &j.packed[i])
+                },
+            );
             at += unit;
         }
         *y = v;
     }
 }
 #[inline(never)]
-fn rotate(j: &mut Job, stage: u8, lo: usize, n: usize, params:&[u8]) {
+fn rotate(j: &mut Job, stage: u8, lo: usize, n: usize, params: &[u8]) {
     let t = j.pos as usize;
     let base = 3 * D + 2 * KV + t * 128;
     let bias = if stage == 6 { 2 * D } else { 3 * D };
@@ -248,10 +252,10 @@ fn rotate(j: &mut Job, stage: u8, lo: usize, n: usize, params:&[u8]) {
     for h in lo..lo + n {
         for k in 0..64 {
             let a = h * 128 + k;
-            let x = q[a] + constant(params,bias + a);
-            let y = q[a + 64] + constant(params,bias + a + 64);
-            let c = constant(ROT,base + k - 5120);
-            let s = constant(ROT,base + k + 64 - 5120);
+            let x = q[a] + constant(params, bias + a);
+            let y = q[a + 64] + constant(params, bias + a + 64);
+            let c = constant(ROT, base + k - 5120);
+            let s = constant(ROT, base + k + 64 - 5120);
             q[a] = x * c - y * s;
             q[a + 64] = x * s + y * c;
         }
@@ -289,7 +293,7 @@ fn attention(j: &mut Job, h: usize) {
     }
 }
 #[inline(never)]
-fn apply(j: &mut Job, stage: u8, lo: usize, n: usize, page: &[u8], params:&[u8], unit:usize) {
+fn apply(j: &mut Job, stage: u8, lo: usize, n: usize, page: &[u8], params: &[u8], unit: usize) {
     match stage {
         0 => embed(j, page, lo, n),
         1 | 13 => rms(j, lo, n),
@@ -299,10 +303,10 @@ fn apply(j: &mut Job, stage: u8, lo: usize, n: usize, page: &[u8], params:&[u8],
             }
         }
         3 | 4 | 5 | 11 | 15 | 16 | 19 => linear(j, stage, page, lo, n, unit),
-        6 | 7 => rotate(j, stage, lo, n,params),
+        6 | 7 => rotate(j, stage, lo, n, params),
         8 => {
             for i in lo..lo + n {
-                j.values[j.pos as usize][i] += constant(params,3 * D + KV + i);
+                j.values[j.pos as usize][i] += constant(params, 3 * D + KV + i);
             }
         }
         9 => {

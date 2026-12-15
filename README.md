@@ -8,6 +8,18 @@
 
 Solana mainnet holds the [V3 model archive](https://solama.tech). This experiment ran locally. The faster chat prototype uses a modified runtime and is outside this benchmark.
 
+## CORE 59 · 66,528 fewer transactions
+
+In two matched LiteSVM runs, the optimized program used **22.99% fewer transactions** and **12.55% fewer compute units**. Both runs produced identical token IDs, scores and intermediate checkpoint hashes. Neither required custom validator software.
+
+| Two-turn benchmark | CORE 51 | CORE 59 |
+| --- | ---: | ---: |
+| Signed transactions | 289,422 | 222,894 |
+| Total compute units | 296,105,383,608 | 258,946,347,047 |
+| Fees in test SOL | 1.447115 | 1.114475 |
+
+These totals exclude provisioning the model. In a separate shorter run, a private Agave validator finalized 16,855 optimized transactions. [Read the methodology and limitations](docs/BENCHMARK.md) · [Compare measurements](benchmarks/comparison.json)
+
 ## Check the evidence
 
 With Node.js 24, run these commands from the repository root. The sample needs no dependencies, wallet or network access.
@@ -23,7 +35,7 @@ The quick check verifies ten signatures across nine transactions. For all 289,42
 
 [Build and reproduce](docs/REPRODUCE.md) · [Rust decoder](program/src/lib.rs) · [Weight layout](tools/layout.py) · [Local runner](tools/run.py)
 
-The public harness executes compiled Solana bytecode in LiteSVM. It checks the results against the original conversation. The recorded run used Agave 4.4.2 with eight ticks per slot.
+The public harness executes compiled Solana bytecode in LiteSVM. It checks the results against the original conversation. The recorded baseline below used Agave 4.4.2 with eight ticks per slot.
 
 | CORE 51 measurement | Private validator result |
 | --- | ---: |
@@ -42,6 +54,6 @@ The job consumed 1.447115 test SOL in fees. Closing its temporary account return
 
 ## Research direction
 
-Our next benchmark keeps both prompts and the model fixed. We are measuring whether larger batches and faster arithmetic can reduce transactions while preserving every score and checkpoint. [Read the experiments and open questions](docs/RESEARCH.md).
+Our next tests focus on reusing verified conversation state and reducing the cost of accessing model weights. A practical chat needs both problems solved. [Read the experiments and open questions](docs/RESEARCH.md).
 
 Original code is [MIT licensed](LICENSE). Model weights are distributed separately by Qwen. See [model provenance](NOTICE.md) and [security reporting](SECURITY.md).

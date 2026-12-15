@@ -19,6 +19,22 @@ The first job checks one position and closes the account. The complete run consu
 
 The [reference](../benchmarks/reference.json) contains comparison digests derived from an independent WebAssembly run. Each position commits to 561 ordered 32-byte hashes. Each prediction commits to 151,936 little-endian float32 scores. Only six positions request a prediction.
 
-The recorded CORE 51 program has SHA-256 `38fe93e3102fa1b3fb72ed96e08208ef7f99f539d6f327207ed6eaa3f5908875`. Compare with `sha256sum build/solama_decode51.so` on the pinned toolchain. Toolchain changes can affect program bytes.
+## Compare builds
+
+Use a separate checkout of [v0.1.0](https://github.com/solama-inference/solama-core/tree/v0.1.0) for the original CORE 51 decoder. Run the same commands above in each checkout. Each program embeds its own schedule commitment. Keep the build output and Python runner together.
+
+Run `sha256sum build/solama_decode51.so` on Linux. We measured the following hashes with the toolchain above. Different toolchains can change executable bytes.
+
+| Version | SHA-256 |
+| --- | --- |
+| CORE 51 | `38fe93e3102fa1b3fb72ed96e08208ef7f99f539d6f327207ed6eaa3f5908875` |
+| CORE 59 | `0314cf67a465b7817dfa4c1bacd41052686e01e14e941fe86e21ca8a0785d449` |
+
+The arithmetic checks need a host Rust compiler and no model. They compare both helpers with native binary32 addition and multiplication across 56,777,216 input pairs each.
+
+```sh
+rustc --edition 2021 -O -C overflow-checks=yes tools/check_math.rs -o ./build/check-math
+./build/check-math
+```
 
 The historical validator preloaded weight accounts at genesis. The LiteSVM runner prepares smaller accounts on demand from the same pinned file. Its timing excludes layout generation, program loading and public network overhead. The [capture verifier](../EVIDENCE.md) checks the original signed messages independently.

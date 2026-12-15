@@ -74,9 +74,13 @@ CORE 58 added a chat interface with batches of up to 16 predicted tokens, inspec
 
 The **4.91008512 test SOL** returned in one CORE 56 run funded temporary storage for a disputed output score. That run consumed 0.000975 test SOL in transaction fees across 193 transactions. It excluded model computation. Neither amount estimates the cost of deploying V3 or generating a reply.
 
+## CORE 59 · Returning to ordinary Solana bytecode
+
+We optimized the V3 arithmetic and changed the weight page layout. Two comparable LiteSVM runs used 289,422 and 222,894 transactions. The scores and intermediate checkpoint hashes still matched the independent reference. This is a 22.99% reduction for the fixed dialogue. The [comparison](BENCHMARK.md) separates these results from a shorter run on a private Agave validator.
+
 ## Next experiments
 
-1. **Reduce work on the standard program path.** Use the CORE 51 dialogue as a fixed baseline. Measure calls and compute units by stage. Test batching and reuse of intermediate state without adding a custom validator extension.
+1. **Reduce repeated work.** Test whether a verified prompt prefix can be shared across sessions. Count the creation, storage and validation costs of the shared state.
 2. **Check equivalence.** Compare every predicted token, score and intermediate checkpoint. Test longer prompts and independent conversations to expose errors that a two-turn example can miss.
 3. **Measure the full resource budget.** Include model provisioning, account balances, peak compute, signed transaction sizes, retries and elapsed time under representative validator settings. Report setup and per-conversation costs separately.
 4. **Test verification independently.** Have separate operators generate and challenge fresh traces. Measure evidence availability, missed deadlines and account closure. Report which parts of each computation the verifier actually checks.
