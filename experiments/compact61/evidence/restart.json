@@ -1,0 +1,18 @@
+{
+  "program": "25b78bc38cec70e4ee1c5878008df82a786742989eac73c9893fc42f34193a0c",
+  "records": 912,
+  "restartCursor": 451,
+  "queuedAtRestart": 11,
+  "holes": 4,
+  "duplicatesSkipped": 4,
+  "checkpointMatches": 30,
+  "orderedReceiptSHA256": "61c83e53f520e7141f06ba318fee0393ce70439094505234b3c2fe7751cf444b",
+  "drains": 17,
+  "peakCU": 521102,
+  "transactions": 931,
+  "testFees": 4660000,
+  "testFeeCap": 4670000,
+  "jobRefund": 973509120,
+  "controlTransactions": 914,
+  "controlTestFees": 4575000
+}

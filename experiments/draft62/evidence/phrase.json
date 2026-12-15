@@ -1,0 +1,67 @@
+{
+  "program": "0c43e29bd36bde018287f82d139614b0c356b193253491825678165e3f61c81c",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "window": 16,
+  "jobBytes": 310144,
+  "deposit": 2159493120,
+  "total": 275000,
+  "peak": 985089,
+  "units": 80135676848,
+  "fees": 1375005000,
+  "wireBytes": 1052983541,
+  "maxWire": 4045,
+  "queued": 0,
+  "results": [
+    {
+      "prompt": [
+        32,
+        17944
+      ],
+      "proposals": [
+        374,
+        264,
+        4237,
+        46933,
+        429,
+        7424
+      ],
+      "extraStop": null,
+      "checkpointHashes": 3592,
+      "predictionScores": 1063552,
+      "prefixWinners": [
+        374,
+        264,
+        4237,
+        46933,
+        429,
+        7424,
+        14131
+      ],
+      "outputIds": [
+        374,
+        264,
+        4237,
+        46933,
+        429,
+        7424,
+        14131
+      ],
+      "scoreSHA256": [
+        "3ef055cc5986654d0d0043dd69016f938b49b8daefa874521cab74c59f2d851a",
+        "5df2dc77d4a403fcf5c50ae87f14846f5e34e67105f2aaf74312aa25409e03fb",
+        "b03fd9b960d8223d99ccc314fd3412a89f24845993a3a94485993de83527f781",
+        "286bdd983e0a76bfba893aa6c37cf8d273ef516f890132f0ce5ba44e7689167e",
+        "7499828e2b31651aebacb61a0544b9b654cf1d346da589d2c2567c3a8241e267",
+        "30aca3371e63c38dae888ecedd2c7652f5c3f25554078364e74aed0cfc3ce648",
+        "5f4502f8c63db7950962bdfa4633b4e5e82e9c53bd7e73d22a3d8e2b0fc2c2ec"
+      ],
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "records": 274998
+    }
+  ],
+  "mode": "LiteSVM",
+  "complete": true,
+  "elapsed": 201.822,
+  "wireRoot": "70bbd60821cb68229577f07b3e128f298ba85a5bbf32bebcadc5e1f4ad6ef13d",
+  "jobRefund": 2159493120
+}

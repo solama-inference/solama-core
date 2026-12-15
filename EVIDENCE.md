@@ -2,6 +2,9 @@
 
 | Experiment | How to check it |
 | --- | --- |
+| CORE 63 · Context across two passes | [Reproduce the matched controls](experiments/context63#same-continuation-different-history) |
+| CORE 62 · Candidate acceptance and recovery | [Check the measured runs, acceptance tests and Lean theorem](experiments/draft62#reproduce-locally) |
+| CORE 61 · Compact job state | [Run the memory comparison](experiments/compact61#reproduce) or [audit the private validator run](experiments/compact61#replay-the-private-validator-job). |
 | CORE 60 · Weight fragments delivered in the job transactions | [Rebuild and replay the signed run](experiments/stream60#replay-the-signed-validator-run) |
 | CORE 59 · Optimized two-turn decoder | [Compare the measured runs](docs/BENCHMARK.md) |
 | CORE 51 · Original two-turn capture | Follow the instructions below. |

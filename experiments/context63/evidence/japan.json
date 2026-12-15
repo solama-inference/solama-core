@@ -1,0 +1,76 @@
+{
+  "mode": "LiteSVM",
+  "version": 63,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "program": "13d5d24b722ffe4aebf685f13717f36bc23e8e30ffca0c30de8fe246bcdc440e",
+  "jobBytes": 355200,
+  "window": 16,
+  "capacity": 8,
+  "deposit": 2473082880,
+  "total": 535837,
+  "peak": 985631,
+  "fees": 2679190000,
+  "units": 56097889315,
+  "wireBytes": 2102481115,
+  "maxWire": 4045,
+  "maxAttention": 612071,
+  "restoreCount": 140,
+  "splitCount": 0,
+  "results": [
+    {
+      "inputs": [
+        785,
+        6722,
+        3283,
+        315,
+        6323
+      ],
+      "checkpointHashes": 2245,
+      "predictionScores": 151936,
+      "outputId": 374,
+      "scoreSHA256": "170640f5c14c147aed910688d6957b67e707bcccd36c0f55086af5608ea0d8d2",
+      "scheduleRoot": "e9a37c39c51129219a6da845d99b5bdb90607663f3936ce4def11a8290fbf4a1",
+      "records": 270705,
+      "context": 5,
+      "additionalUserIds": [
+        785,
+        6722,
+        3283,
+        315,
+        6323
+      ],
+      "committedKV": 140
+    },
+    {
+      "inputs": [
+        374
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 26194,
+      "scoreSHA256": "522ef9c6e07f9a44af5d2cc4ba52b4e3cfc5d78d7cced00a74343c019444c460",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 265129,
+      "context": 6,
+      "additionalUserIds": [],
+      "committedKV": 168
+    }
+  ],
+  "controls": [
+    "changed byte",
+    "wrong position",
+    "wrong layer"
+  ],
+  "complete": true,
+  "elapsed": 193.198,
+  "jobRefund": 2473082880,
+  "wireRoot": "5f52c68ffc6d95a06f5438ab9a6cc30119e4e7f5d8423730a4310b47dde29822",
+  "context": [
+    785,
+    6722,
+    3283,
+    315,
+    6323,
+    374
+  ]
+}

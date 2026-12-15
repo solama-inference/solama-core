@@ -1,0 +1,66 @@
+{
+  "program": "0c43e29bd36bde018287f82d139614b0c356b193253491825678165e3f61c81c",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "window": 16,
+  "jobBytes": 139744,
+  "deposit": 973509120,
+  "total": 532840,
+  "peak": 985337,
+  "units": 40083390234,
+  "fees": 2664205000,
+  "wireBytes": 2101403231,
+  "maxWire": 4045,
+  "queued": 0,
+  "results": [
+    {
+      "prompt": [
+        785
+      ],
+      "proposals": [
+        9867
+      ],
+      "extraStop": null,
+      "checkpointHashes": 898,
+      "predictionScores": 303872,
+      "prefixWinners": [
+        2701,
+        4128
+      ],
+      "outputIds": [
+        2701
+      ],
+      "scoreSHA256": [
+        "a9f3858dedd90ed77da22f9ee63794ed0fe5c4e2c0dba4fd5355312d40475cbf",
+        "4c94837a39b8e0ac914f9a3049fab8a575d8b6898bf778f27647b7ada938eb01"
+      ],
+      "scheduleRoot": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266419
+    },
+    {
+      "prompt": [
+        785,
+        2701
+      ],
+      "proposals": [],
+      "extraStop": null,
+      "checkpointHashes": 898,
+      "predictionScores": 151936,
+      "prefixWinners": [
+        374
+      ],
+      "outputIds": [
+        374
+      ],
+      "scoreSHA256": [
+        "dabf971d5fc3690241fb5f8a377bb8662725f80749de288b45fd3c4c46237eba"
+      ],
+      "scheduleRoot": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266418
+    }
+  ],
+  "mode": "LiteSVM",
+  "complete": true,
+  "elapsed": 161.794,
+  "wireRoot": "2bed0aa2e01b32a7e8726bf91c21ffb0a98ac75f9302388652bf6bb22bf91220",
+  "jobRefund": 973509120
+}

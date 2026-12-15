@@ -1,0 +1,53 @@
+{
+  "embedding": "8bf50006244e4202e229995d5b3504d1da252ae31e5285e7ed09e3ca60f5a4b4",
+  "schedules": [
+    {
+      "positions": 1,
+      "root": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 264988
+    },
+    {
+      "positions": 2,
+      "root": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266416
+    },
+    {
+      "positions": 3,
+      "root": "5fa7bab6616914dce4d5b108e5c2b64f5907f0f17551ef9c9c4d0cfcc59a6ef4",
+      "records": 267844
+    },
+    {
+      "positions": 4,
+      "root": "2aaf21ef87cdc35368ba0e8823b5dfeb6a3d1f8db027fde7c326a87659fd38b6",
+      "records": 269272
+    },
+    {
+      "positions": 5,
+      "root": "e9a37c39c51129219a6da845d99b5bdb90607663f3936ce4def11a8290fbf4a1",
+      "records": 270700
+    },
+    {
+      "positions": 6,
+      "root": "fad0835bc2a5d9b13ebeae3a7829af3648599f37d45654b627f46ce07afd505e",
+      "records": 272128
+    },
+    {
+      "positions": 7,
+      "root": "7f74f6cd6ebbb18e6aaa17f74d165973fdbf1a1faf977f7e75aea3f91315251a",
+      "records": 273556
+    },
+    {
+      "positions": 8,
+      "root": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "records": 274984
+    }
+  ],
+  "rotary": "855f35d2f5f7648df8401ac642eff26d6289d204f49f13422068b1190444d9b2",
+  "program": "13d5d24b722ffe4aebf685f13717f36bc23e8e30ffca0c30de8fe246bcdc440e",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "references": {
+    "conversation": "2a23d2e9dd567451f42988c1269adef85acac4dfa2e64907bc05ca338531b711",
+    "france": "e15ab4d69302bd4dc9062ed66dfd26b62fd071a1869e4ee88c9bb3a34707e882",
+    "japan": "255bdf0b5298d4495641585043313dd1623884c782f46155437c2083f8071b3e"
+  }
+}

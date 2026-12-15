@@ -8,6 +8,20 @@
 
 Solana mainnet holds the [V3 model archive](https://solama.tech). All inference experiments here ran locally. The faster chat prototype uses a modified runtime and is outside these benchmarks.
 
+## Can the program remember an earlier input?
+
+We changed one word in a five-token prefix. Both runs predicted the same next token, ` is`. We then sent the same continuation instruction with no new user tokens. The program checked the earlier attention state and predicted ` Paris` in one run and ` Tokyo` in the other.
+
+![CORE 63 in local LiteSVM. Two identical continuation calls produce different predictions after the program verifies the earlier context.](experiments/context63/context.svg)
+
+This controlled LiteSVM test verified 140 cached key/value pairs in each run. Across the four predictions, all 607,744 scores matched a separate reference. Each two-token run still required 535,837 signed transactions.
+
+| Research question | Finding | Evidence |
+| --- | --- | --- |
+| Can context survive a second pass? | CORE 63 reached 15 positions with eight active lanes. The program rejected altered or misplaced cache entries. | [Context tests](experiments/context63) |
+| Can a single transfer cover several predictions? | CORE 62 saved 49.87% of transactions for one known correct draft. A wrong draft and recovery cost more than sequential generation. | [Draft controls and formal result](experiments/draft62) |
+| Can we shrink the job account? | CORE 61 reduced its size by 61.80% on private Agave with the same 64-slot queue and output scores. Transaction count rose 1.46%. | [Validator comparison and replay](experiments/compact61) |
+
 ## CORE 60 · Zero preloaded weight accounts
 
 For the seven-token prefix `The native token of Solana is`, the program selected ` SOL`. All **151,936 output scores** and **3,927 checkpoint hashes** matched the WebAssembly reference. The private validator finalized 269,664 job transactions.
@@ -62,6 +76,6 @@ The job consumed 1.447115 test SOL in fees. Closing its temporary account return
 
 ## Research direction
 
-Our next tests focus on reducing the size of the working account and the cost of repeated weight transfers. A practical chat needs both problems solved. [Read the experiments and open questions](docs/RESEARCH.md).
+The main cost is moving model weights repeatedly. We measured [980,097,536 parameter bytes](experiments/compact61/evidence/traffic.json) in a single pass. Future tests need to establish how many correct tokens can share a pass on unseen prompts, including the cost of mistakes. [Read the experiments and open questions](docs/RESEARCH.md).
 
 Original code is [MIT licensed](LICENSE). Model weights are distributed separately by Qwen. See [model provenance](NOTICE.md) and [security reporting](SECURITY.md).

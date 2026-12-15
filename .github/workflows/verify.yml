@@ -16,8 +16,19 @@ jobs:
           node-version: '24'
       - run: node --test
       - run: node verify.mjs
-      - run: python3 -m py_compile tools/layout.py tools/run.py experiments/stream60/*.py
-      - run: python3 experiments/stream60/constants.py
+      - run: python3 -m py_compile tools/layout.py tools/run.py experiments/*/*.py
+      - name: Check the streaming and draft benchmarks
+        run: |
+          python3 experiments/stream60/constants.py
+          python3 experiments/compact61/constants.py
+          python3 experiments/compact61/check61.py
+          python3 experiments/draft62/verify62.py
+          python3 experiments/context63/constants.py
+          python3 experiments/context63/verify63.py
+          rustc --edition 2021 --test experiments/draft62/check_accept.rs -o "$RUNNER_TEMP/check-accept"
+          "$RUNNER_TEMP/check-accept" --nocapture
+          rustc --edition 2021 --test experiments/context63/test-attention.rs -o "$RUNNER_TEMP/check-attention"
+          "$RUNNER_TEMP/check-attention"
       - name: Check decoder arithmetic against native binary32
         run: |
           rustc --edition 2021 -O -C overflow-checks=yes tools/check_math.rs -o "$RUNNER_TEMP/check-math"

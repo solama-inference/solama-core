@@ -15,6 +15,9 @@ Solana mainnet holds the model archive. Every inference experiment below ran loc
 | CORE 53–57 | A mix of local model execution, proof generation and Solana verifier programs | Each check covers a particular claim, from a token ranking to a disputed computation step. |
 | CORE 59 | Optimized sBPF in LiteSVM and a shorter validator run | Larger pages and integer arithmetic reduce the number of signed instructions. |
 | CORE 60 | Streaming sBPF decoder | The program accepts authenticated weight fragments inside transactions and processes all input positions together. |
+| CORE 61 | Compact sBPF decoder | Reusing temporary memory reduces the job account size. The transfer cost remains. |
+| CORE 62 | Speculative decoding in LiteSVM | A model pass can validate multiple proposals. A mismatch can cost more than sequential generation. |
+| CORE 63 | Authenticated attention state in LiteSVM | The program consumes its previous prediction and checks earlier keys and values against commitments it made itself. |
 
 The following milestones are selected experiments. CORE numbers identify research iterations. V1, V2 and V3 identify model generations.
 
@@ -85,6 +88,22 @@ We optimized the V3 arithmetic and changed the weight page layout. Two comparabl
 The [streaming experiment](../experiments/stream60) combines weight delivery with model computation. A bounded queue tolerates reordered arrivals. The program authenticates a fragment when it consumes it, then updates the working account. The tests include two separate inputs and a continuation in which the program consumes its own previous prediction.
 
 The seven-position experiment used 269,632 signed transactions with zero preloaded model accounts in LiteSVM. The data-transfer cost returns for each new prediction. Earlier streaming experiments separated data uploads from subsequent compute calls.
+
+## CORE 61 · Reducing the temporary deposit
+
+The [compact decoder](../experiments/compact61) computes 256 rows of the feed-forward block at a time. It consumes the resulting activations before moving on. In a matched seven-position LiteSVM test, the working account shrank from 1,097,168 to 343,184 bytes. Peak compute fell 23.46% and the number of transactions rose 1.46%. The output vector remained byte-identical.
+
+## CORE 62 · Sharing one pass across candidate continuations
+
+The [draft experiment](../experiments/draft62) distinguishes a proposed token from a program-computed winner. A matching proposal can save another pass. At the first mismatch, the program returns its own correction and ignores the rest of that branch. The signed two-token tests used 531,410 transactions sequentially, 266,421 with a known correct proposal and 532,840 with an incorrect proposal followed by recovery.
+
+The [Lean theorem](../experiments/draft62/Accept62.lean) covers that acceptance rule assuming the model scores each prefix correctly. Testing the sBPF arithmetic, checking signed inputs and establishing ledger finality require separate evidence.
+
+## CORE 63 · Testing what survives a continuation
+
+The [context tests](../experiments/context63) pass prior attention vectors back to the program one layer at a time. Each supplied pair must match a digest at the expected layer and absolute token position. In the 15-position experiment the program restored 196 pairs, produced two predictions and matched 303,872 reference scores. The second pass still required another transfer of the model.
+
+In the [paired control](../experiments/context63#same-continuation-different-history), the earlier country changed but the previous winner and continuation instruction remained the same. Every score matched the sequential reference. The client must retain or retrieve the original attention vectors. A digest can check a missing vector once it is supplied, but cannot reconstruct it.
 
 ## Next experiments
 

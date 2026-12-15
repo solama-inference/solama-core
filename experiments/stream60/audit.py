@@ -31,17 +31,26 @@ from session60 import MAX, PROMPTS, Audit, require, sha, words
 HERE = Path(__file__).resolve().parent
 
 
-def run(folder, capture, replay=False):
+def run(
+    folder,
+    capture,
+    replay=False,
+    *,
+    experiment=HERE,
+    version=60,
+    decoder=Audit,
+    position_bytes=136112,
+):
     """Check the release capture and optionally execute each signed instruction."""
     started = time.monotonic()
-    package = json.loads((HERE / "evidence/agave.json").read_bytes())
+    package = json.loads((experiment / "evidence/agave.json").read_bytes())
     n = 7
     manifest = package["capture"]
     summary = package["summary"]
     phases = package["events"]
     require(
         summary["complete"]
-        and summary["version"] == 60
+        and summary["version"] == version
         and summary["modelBytesPreloaded"] == 0,
         "wrong experiment",
     )
@@ -54,9 +63,9 @@ def run(folder, capture, replay=False):
         require(
             file_digest(f, "sha256").hexdigest() == manifest["sha256"], "capture digest"
         )
-    pins = json.loads((HERE / "pins.json").read_bytes())
+    pins = json.loads((experiment / "pins.json").read_bytes())
     require(summary["programSHA256"] == pins["program"], "wrong program")
-    code = (folder / "build/solama_stream60.so").read_bytes()
+    code = (folder / f"build/solama_stream{version}.so").read_bytes()
     h = sha(code).hex()
     require(
         h
@@ -84,9 +93,9 @@ def run(folder, capture, replay=False):
         "authority",
     )
     ids = PROMPTS[n]
-    audit = Audit(folder, ids, folder / f"ref{n}")
+    audit = decoder(folder, ids, folder / f"ref{n}")
     window = summary["window"]
-    size = 21504 + 136112 * n + 3840 * window
+    size = 21504 + position_bytes * n + 3840 * window
     require(size == summary["jobBytes"] and 1 <= window <= 128, "size")
     meta = [AccountMeta(job, False, True), AccountMeta(owner, True, True)]
     config = TransactionConfig(

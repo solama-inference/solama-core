@@ -1,0 +1,17 @@
+{
+  "program": "25b78bc38cec70e4ee1c5878008df82a786742989eac73c9893fc42f34193a0c",
+  "scheduleRoot": "7f74f6cd6ebbb18e6aaa17f74d165973fdbf1a1faf977f7e75aea3f91315251a",
+  "scope": "Same quantized parameter payload, excluding embeddings, commands and transaction overhead",
+  "bytesByGroup": {
+    "attention": 88123392,
+    "feedForward": 699955200,
+    "normalizationAndBias": 579584,
+    "outputProjection": 191439360
+  },
+  "parameterBytes": 980097536,
+  "signedBytes": 1052611610,
+  "actualJobTransactions": 273608,
+  "wireLimitAssumed": 4096,
+  "minimumTransactionsForPayloadAlone": 239282,
+  "maximumTransactionReductionPercent": 12.5457
+}

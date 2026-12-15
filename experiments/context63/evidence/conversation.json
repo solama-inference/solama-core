@@ -1,0 +1,104 @@
+{
+  "mode": "LiteSVM",
+  "version": 63,
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "program": "13d5d24b722ffe4aebf685f13717f36bc23e8e30ffca0c30de8fe246bcdc440e",
+  "jobBytes": 355200,
+  "window": 16,
+  "capacity": 8,
+  "deposit": 2473082880,
+  "total": 549594,
+  "peak": 1016547,
+  "fees": 2747975000,
+  "units": 135047949344,
+  "wireBytes": 2106217216,
+  "maxWire": 4045,
+  "maxAttention": 1016547,
+  "restoreCount": 196,
+  "splitCount": 840,
+  "results": [
+    {
+      "inputs": [
+        785,
+        9867,
+        3950,
+        315,
+        11473,
+        3362,
+        374
+      ],
+      "checkpointHashes": 3143,
+      "predictionScores": 151936,
+      "outputId": 35923,
+      "scoreSHA256": "45a75ede12645dcdee043ce6748958363a40c783ff9bbba31c2985e51de7bbc8",
+      "scheduleRoot": "7f74f6cd6ebbb18e6aaa17f74d165973fdbf1a1faf977f7e75aea3f91315251a",
+      "records": 273563,
+      "context": 7,
+      "additionalUserIds": [
+        785,
+        9867,
+        3950,
+        315,
+        11473,
+        3362,
+        374
+      ],
+      "committedKV": 196
+    },
+    {
+      "inputs": [
+        35923,
+        323,
+        279,
+        9867,
+        3950,
+        315,
+        33946,
+        374
+      ],
+      "checkpointHashes": 3592,
+      "predictionScores": 151936,
+      "outputId": 37742,
+      "scoreSHA256": "f7c0b1a9df31d837f9b1361520aef39e099a2473d3205edc42e05ee6a6b51cba",
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "records": 276028,
+      "context": 15,
+      "additionalUserIds": [
+        323,
+        279,
+        9867,
+        3950,
+        315,
+        33946,
+        374
+      ],
+      "committedKV": 420
+    }
+  ],
+  "controls": [
+    "changed byte",
+    "wrong position",
+    "wrong layer"
+  ],
+  "complete": true,
+  "elapsed": 318.84,
+  "jobRefund": 2473082880,
+  "wireRoot": "e52245f3da6f60f45e699452656c276365b09f4a0688d659df535c045bcb2dc7",
+  "context": [
+    785,
+    9867,
+    3950,
+    315,
+    11473,
+    3362,
+    374,
+    35923,
+    323,
+    279,
+    9867,
+    3950,
+    315,
+    33946,
+    374
+  ]
+}
