@@ -1,0 +1,44 @@
+# Checking the two-turn conversation
+
+CORE 51 recorded a private Agave 4.4.2 run with eight ticks per slot. The inputs were “Say blue.” and “Repeat.” The recorded replies were both “Blue.” Each turn generated three IDs, including an end marker.
+
+## Quick check
+
+Use Node.js 24 from this directory. The commands run offline with built-in modules. They require no wallet, package install, RPC access or model download.
+
+```sh
+node verify.mjs
+node --test
+```
+
+The CLI verifies **10 Ed25519 signatures on 9 transactions**. The sample covers session creation, the second prompt, six final score pages and closure. It decodes the signed instructions, checks the two tokenized prompts and compares the reported winners with the closing transcript. A pulse instruction contains only an operation, position and nonce. The score page is in the recorded return data.
+
+The remaining totals in this mode come from the pinned [27-position summary](fixtures/dialog.json). The fixture includes a digest for each position’s checkpoints and each prediction’s float32 scores.
+
+## Complete capture
+
+If you have the original `dialog.zip`, pass it directly to the verifier.
+
+```sh
+node verify.mjs --capture dialog.zip
+```
+
+The CLI requires the exact 30,051,892-byte archive with SHA-256 `3dd59f66c5546be54dfbc995d2eb6cd59a13ff45dceaf4c3c89a42d5684bf440`. It checks the digest before reading individual members in memory. It writes no extracted files.
+
+| Check | Expected |
+| --- | ---: |
+| Unique signed transactions | 289,422 |
+| Ed25519 signatures | 289,423 |
+| Decoder calls excluding open, append and close | 289,419 |
+| Recorded float32 scores scanned for maxima | 911,616 |
+| Recorded checkpoint hashes aggregated | 15,147 |
+| Recorded compute units | 296,105,428,272 |
+| Recorded job fees in test lamports | 1,447,115,000 |
+
+Wires are hashed in submission order. Within each position the verifier orders receipts by computation step and phase, checks the running maximum across all 151,936 scores per prediction, and compares the reconstructed summary with the bundled fixture. The decoder used 1,348 preloaded model accounts. Setup and funding were excluded from the job fees.
+
+## Scope
+
+Signatures authenticate transaction messages. The recorded outputs, slot numbers, timing, fees and compute counts are separate evidence from the test harness. The digests detect differences from this published run. They cannot prove historical consensus, execution on mainnet or the correctness of every model operation.
+
+This CLI checks recorded data. It does not execute the decoder, authenticate the original weight accounts or regenerate numerical values from the model. The separate reference audit recomputed the scores and checkpoints from the pinned model with WebAssembly. No public validator processed this conversation.

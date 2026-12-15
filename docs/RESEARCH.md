@@ -1,0 +1,89 @@
+# SOLAMA CORE research history
+
+Can an ordinary Solana program generate a reply from a billion-parameter model and carry the conversation into a second turn at a practical cost?
+
+**CORE 51 demonstrated the computation on a private validator. Cost remains the open question.** Two short replies required 289,422 transactions. The faster chat prototype uses a modified execution engine that standard Solana validators do not provide.
+
+Solana mainnet holds the model archive. Every inference experiment below ran locally. Archive signatures identify the published data. They provide no evidence of where a reply was computed.
+
+## What ran where
+
+| Experiment | Where the model ran | What the result establishes |
+| --- | --- | --- |
+| CORE 51 | Solana program bytecode (sBPF) on a private Agave validator | The program computed all 28 V3 layers and chose the output tokens across two turns. |
+| CORE 52 and 58 | A custom native handler in a local copy of Agave | The modified engine could run and replay signed conversations on one machine. |
+| CORE 53–57 | A mix of local model execution, proof generation and Solana verifier programs | Each check covers a particular claim, from a token ranking to a disputed computation step. |
+
+The following milestones are selected experiments. CORE numbers identify research iterations. V1, V2 and V3 identify model generations.
+
+## From small models to signed inputs
+
+**CORE 10 · A small decoder.** A purpose-built 43,784-parameter network generated up to nine words in a single local transaction after setup. It covered 30 Solana topics. This gave us a way to measure the cost of a complete prediction loop in a small program.
+
+**CORE 12, 24 and 36 · Reconstructing V1.** We authenticated 6,630 archived messages and recovered 3,179,904 half-precision parameters. We converted them to a deterministic integer model and compared the program's intermediate states with a separate JavaScript implementation. The prompt `A` continued as ` language model`.
+
+A second implementation used a CPU to produce proofs of V1 computation. CORE 36 verified six linked Groth16 proofs in one local transaction for the completion `A val` → `idator r`. The prover performed the neural computation before submitting the transaction.
+
+**CORE 37–39 · Binding a V2 question to its features.** CORE 37 ranked 30 topics from 576 numbers supplied by the client. The V2 encoder ran outside the program. A valid signature could still pair a question with another question's features.
+
+CORE 38 committed to a fixed set of 64 question and feature pairs. In LiteSVM, a local Solana simulator, it accepted all 64 original pairs and rejected all 4,032 mismatches. This measured input consistency. A separate, smaller classifier in CORE 39 accepted short text directly and either selected a reference answer or declined.
+
+**CORE 40 · Character generation.** A separate 411,648-parameter network embedded its weights in the program. Across 32 finalized transactions on a private validator it generated 7,377 characters, including six 512-character completions. Peak usage reached 1,374,294 compute units in one transaction. Python and JavaScript implementations reproduced every character. These numbers apply to the small character model alone.
+
+## V3 execution in a Solana program
+
+**CORE 41–49 · Getting the weights to the computation.** A Solana program cannot look up arbitrary historical transactions while answering a prompt. We tested preloaded weight accounts, streaming authenticated pages into a reusable buffer, and sharing a weight stream across several prompts.
+
+CORE 48 ran all 28 layers of Qwen2.5-1.5B-Instruct in LiteSVM. Given `The native token of Solana is`, it selected ` SOL`. All 151,936 scores matched the browser reference byte for byte. The run took 1,035,986 signed transactions, including weight transfers. CORE 49 reused a stream across 16 different requests to study how batching changes the cost per request.
+
+**CORE 51 · Two turns on a private validator.** We moved the weights into 1,348 reusable accounts at genesis. The host converted text to token IDs and scheduled instructions. The sBPF program authenticated the weight pages, computed the transformer layers, retained attention state and chose each output token.
+
+In a separate comparison on the same two-token prompt, `Deep learning`, preloading the weights reduced calls from 282,707 to 21,783. All 151,936 scores matched. Preloading moved the cost of getting weights into accounts outside the measured job.
+
+The two-turn test checked whether a second message could use information from the first.
+
+| Turn | Prompt | Reply |
+| --- | --- | --- |
+| 1 | `Say blue.` | `Blue.` |
+| 2 | `Repeat.` | `Blue.` |
+
+The program evaluated 27 positions and made six predictions, including two stop tokens. An independent WebAssembly implementation matched all **911,616 scores** and **15,147 checkpoint hashes**. The comparison checked the recorded computation. We did not replay this entire dialogue in a second Solana VM.
+
+| Measurement | Recorded value |
+| --- | ---: |
+| Job transactions | 289,422 |
+| Elapsed time | 1,730.387 seconds |
+| Transaction fees | 1.447115 test SOL |
+| Temporary session balance | 12.6722112 test SOL |
+| Preloaded weight account balances | 7,739.42500992 test SOL |
+
+The validator used eight ticks per slot. The job excluded provisioning the program and weight accounts. Account balances and consumed fees are separate. These local figures cannot establish a mainnet price or latency.
+
+## The faster chat prototype
+
+**CORE 50, 52 and 58 · Changing the execution environment.** CORE 50 ran V3 on a local GPU and recorded a digest of each exchange in a local Solana VM. CORE 52 integrated the model directly into a modified Agave transaction handler. It loaded the model from a local file.
+
+On the same two-turn input as CORE 51, CORE 52 produced the same six token IDs in three signed transactions including closure. The median warm run took 0.321 seconds. It ran in one process and bypassed the separate validator, RPC and recording path used by CORE 51. That timing cannot predict performance on standard validators. An ordinary program deployment cannot install this native handler.
+
+CORE 58 added a chat interface with batches of up to 16 predicted tokens, inspectable receipts and session replay. The browser checks signed inputs and transcript linkage. Replay runs the same local engine again. Neither a receipt nor a successful replay establishes mainnet execution.
+
+## What verification can establish
+
+| Milestone | Check | Limit |
+| --- | --- | --- |
+| CORE 45 | Full replay caught a substituted model state signed by two test keys. | Both signatures were valid. Signatures alone cannot establish computational correctness. |
+| CORE 48 | A Lean theorem showed that splitting a ranked list into pages preserves the winning candidate and tie rule. | The theorem assumes ordered integer ranks and excludes the transformer arithmetic. |
+| CORE 53–54 | A local verifier checked 205 recorded token choices against registered rankings in 41 batches. Each full batch used a 4,096-byte signed transaction. | The verifier trusts the registered commitments. The check cannot establish how the scores were computed. |
+| CORE 55 | A five-token prompt passed through all 28 layers. Full replay checked 2,805 checkpoints and 151,936 scores for the next token. | This was a recorded LiteSVM case. Repeating the calculation requires access to the model. |
+| CORE 56–57 | Two test signers narrowed a disagreement to one step. The program recomputed it from supplied evidence. A follow-up simulation tested a smaller evidence format. | The same harness controlled both signers. Disputes require an informed challenger and available evidence. A timeout can leave a result unverified. |
+
+The **4.91008512 test SOL** returned in one CORE 56 run funded temporary storage for a disputed output score. That run consumed 0.000975 test SOL in transaction fees across 193 transactions. It excluded model computation. Neither amount estimates the cost of deploying V3 or generating a reply.
+
+## Next experiments
+
+1. **Reduce work on the standard program path.** Use the CORE 51 dialogue as a fixed baseline. Measure calls and compute units by stage. Test batching and reuse of intermediate state without adding a custom validator extension.
+2. **Check equivalence.** Compare every predicted token, score and intermediate checkpoint. Test longer prompts and independent conversations to expose errors that a two-turn example can miss.
+3. **Measure the full resource budget.** Include model provisioning, account balances, peak compute, signed transaction sizes, retries and elapsed time under representative validator settings. Report setup and per-conversation costs separately.
+4. **Test verification independently.** Have separate operators generate and challenge fresh traces. Measure evidence availability, missed deadlines and account closure. Report which parts of each computation the verifier actually checks.
+
+The practical target is a reproducible conversation on an unmodified validator with a measured end-to-end cost. No public deployment date or retail fee follows from the current experiments.

@@ -1,0 +1,23 @@
+# Research inputs, local builds and machine-specific state
+*.gguf
+*.safetensors
+*.bin
+*.so
+*.wasm
+*.log
+*.zip
+*.key
+*.pem
+*.env
+.env*
+*keypair*
+*.py[cod]
+__pycache__/
+.venv/
+target/
+build/
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+program/generated/

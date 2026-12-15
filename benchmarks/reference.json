@@ -1,0 +1,166 @@
+{
+  "positions": [
+    {
+      "token": 151644,
+      "checkpoints": "29945b881ef63e9b53cc42b00afa87a0cdbb29feeb36c95052d00b1173612368",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 872,
+      "checkpoints": "e7fca2180345bdef2271602ab19a34c94b8259656d277ef85b3484fc237ef951",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 198,
+      "checkpoints": "d6bf965442131d7af71d1afd6e47d4d1c343cabddf569dcb511777c17a3c39d2",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 45764,
+      "checkpoints": "54292b9f27de68e4ece2ad683093d867c3f11c1e7166f1813fb21e0a8f15933b",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 6303,
+      "checkpoints": "b46051399409a49b2bc1bd703ff455fe4529c2f1235f5d5f522099a8aa1f76ba",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 13,
+      "checkpoints": "2d7ecc7e624773991d92035f2ea2579fed2c0c86ee89418f084402831ceb10bf",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 151645,
+      "checkpoints": "5f165ab2e0ed14f9b694208620e986f9af2f17d7010f3ac0c975596f7f7327ce",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 198,
+      "checkpoints": "bf210a698384407e5e36be95e0d0dd5d8380e940eddbf5ce6cb72d08c407cbfa",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 151644,
+      "checkpoints": "096ab9c9f3ff1fdf3012c0e7ba175fe57e9a9a19f5f1e0a04b5c7d4776c7fb7c",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 77091,
+      "checkpoints": "9934588d1051168c2129eee331ee498fb39e93c03850eedd8e104b3a16ab5bb8",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 198,
+      "checkpoints": "32369da077b3f4f39247260743774347b6e0d8d6f12658fd8a16782b50e43093",
+      "logits": "6ab3807cf0277075abbfda8ca09b169e772857c2d4d9664a481a64b12917c3c2",
+      "winner": 10331
+    },
+    {
+      "token": 10331,
+      "checkpoints": "c6989f8554fb588205c92ad48c1b4211d8c529627b7f1e0cc194cc4167fb564c",
+      "logits": "6e77a1f2b53ed975431262b451aa11726d49fa21112dfd1a37e1dc052462c05a",
+      "winner": 13
+    },
+    {
+      "token": 13,
+      "checkpoints": "ec6c16f19a7af1c09e2f6b06d4e27826324577ca7376200a46cfedc93001e010",
+      "logits": "5efa22a0e5d809f0f8be79a7fab24ab999f6c66e08afa03c031a9bf650a70fc5",
+      "winner": 151645
+    },
+    {
+      "token": 151645,
+      "checkpoints": "330d28795450628a8dfe727565f0562b6a0a6b964e68bb23effc62c7eda23429",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 198,
+      "checkpoints": "0845410b94fe9b1aa5633113b0f802ef5f5b7599605b9e90ffeb6e7924f7fb9c",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 151644,
+      "checkpoints": "ef73793610eb590740f1d6373e16df525e89822bdeacfd3851abb87272d7cee0",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 872,
+      "checkpoints": "a13077c0eb624d486d8d4e83ba5d32e87aa60f0d3ba7c6b35f8a85ffca2bde4a",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 198,
+      "checkpoints": "9640b728828f961b13b86dda3affc199bfc61f835850e835ffb0f1d205f46ecb",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 38718,
+      "checkpoints": "29e63e028a2f32ae71bf7b1497b09ab999044426ca1fc48844e3c80888cab80f",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 13,
+      "checkpoints": "a534b2f8d52707372abcf27879041d55816946fe185dd46494c07bcff43ec056",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 151645,
+      "checkpoints": "3f404630b8983ec1c72fecf14d1bbb945305054c8d2d2383ebc6673b672e6891",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 198,
+      "checkpoints": "2c32b904c53c2cae2d7337b25aea2fada0c70581decdf9b36a2128b5308f9d6e",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 151644,
+      "checkpoints": "ada3cb55e574460e6d46f7ffd24657604260c3f25b1afd3fdbb0100e848125e1",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 77091,
+      "checkpoints": "600fe9b5646477a1da08999cf46de9fd31d4c69019994016c7b565fe770e9425",
+      "logits": null,
+      "winner": null
+    },
+    {
+      "token": 198,
+      "checkpoints": "49c14a3fdeed0c70dda3da3c3f0e40cc52ea92014053427129df6c4a69e07d70",
+      "logits": "a1a4d75aa84a6fd293b105f733eedf4ea334db3cf64365b013eb071d664dc39d",
+      "winner": 10331
+    },
+    {
+      "token": 10331,
+      "checkpoints": "da057d722a7c4daae760945e6bc5d59f0d0aab5df517cc941bb24cc5452552c7",
+      "logits": "55c599b4d06721ea5a20aa6be90060d0a81caa5bf8cac087fe9b7afd02dd49a6",
+      "winner": 13
+    },
+    {
+      "token": 13,
+      "checkpoints": "915b1b83e2fe9711b739f87c81490ef2cae312057c27db50798063a316048321",
+      "logits": "1dca4432e4ffd6d957d81f07ee788ff9d78662bcb721bac402ae0996f557b257",
+      "winner": 151645
+    }
+  ]
+}
