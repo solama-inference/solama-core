@@ -19,6 +19,7 @@ Solana mainnet holds the model archive. Every inference experiment below ran loc
 | CORE 62 | Speculative decoding in LiteSVM | A model pass can validate multiple proposals. A mismatch can cost more than sequential generation. |
 | CORE 63 | Authenticated attention state in LiteSVM | The program consumes its previous prediction and checks earlier keys and values against commitments it made itself. |
 | CORE 64 | Three steps in LiteSVM and the first step on private Agave | Each session keeps its own history and vocabulary scores. The weight stream serves all four. |
+| CORE 65 and 66 | Two controlled conversations per schedule in local LiteSVM | Changing an earlier digit changes the answer to the same follow-up. A wider prompt pass reduces the number of times the client sends the model. |
 
 The following milestones are selected experiments. CORE numbers identify research iterations. V1, V2 and V3 identify model generations.
 
@@ -115,6 +116,14 @@ The [batch experiment](../experiments/batch64) made no guesses. Each weight frag
 The observed reduction from 3,186,160 signed transactions to 814,117 applies to the whole batch. Even after batching, the local program used more than three billion serialized bytes for twelve output tokens. Long replies remain expensive.
 
 We deployed the same executable with the standard loader on a fresh loopback validator. All four prompts shared a single pass. The [first-step validator record](../experiments/batch64#replay-the-first-step-on-private-agave) includes 274,995 input instructions, 34 queue drains, one opening and one closure. The validator finalized 275,031 transactions in this job. The test used shortened slots and a single owner. It cannot predict public latency.
+
+## CORE 65 and 66 · Recall across two messages
+
+In the [eight-pass experiment](../experiments/chat65), the first message contained 17 token positions. The follow-up required 19 positions including the preceding end-of-turn marker. The program processed each prompt in three groups of at most eight positions and scored only the last group. Each reply also needed a separate step to generate the end marker.
+
+In the [four-pass experiment](../experiments/wide66), a 19-position working area held an entire prompt. This removed four partial passes, saving 854,004 signed transactions per conversation. The working account grew from 496,512 to 808,912 bytes. Both versions processed the same 38 positions. Each produced matching digests for all four vocabulary vectors and passed 17,062 intermediate checks per dialogue.
+
+These experiments start with no weight accounts. Each pass sends the required quantized model fragments again. CORE 51 instead used weight accounts supplied at genesis. The difference in setup and the different prompts prevent a direct comparison of per-conversation transaction counts.
 
 ## Next experiments
 

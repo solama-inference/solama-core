@@ -1,0 +1,237 @@
+{
+  "version": 65,
+  "mode": "LiteSVM",
+  "program": "916b00d11801a721daebe457c5b4cf9538fa5285f05716c4409cdd48119bd8b4",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "number": 7,
+  "capacity": 8,
+  "window": 16,
+  "jobBytes": 496512,
+  "deposit": 3456614400,
+  "total": 1995479,
+  "fees": 9977400000,
+  "units": 348624868103,
+  "peak": 1009486,
+  "maxWire": 4045,
+  "wireBytes": 7611347957,
+  "passes": [
+    {
+      "inputs": [
+        151644,
+        872,
+        198,
+        5050,
+        1372,
+        374,
+        220,
+        22
+      ],
+      "outputId": null,
+      "checkpointHashes": 3592,
+      "predictionScores": 0,
+      "records": 224344,
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "turn": 0,
+      "context": 8,
+      "supplied": [
+        151644,
+        872,
+        198,
+        5050,
+        1372,
+        374,
+        220,
+        22
+      ],
+      "restores": 0,
+      "extraAttentionFrames": 0,
+      "prefill": true
+    },
+    {
+      "inputs": [
+        13,
+        17841,
+        10402,
+        13,
+        151645,
+        198,
+        151644,
+        77091
+      ],
+      "outputId": null,
+      "checkpointHashes": 3592,
+      "predictionScores": 0,
+      "records": 225576,
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "turn": 0,
+      "context": 16,
+      "supplied": [
+        13,
+        17841,
+        10402,
+        13,
+        151645,
+        198,
+        151644,
+        77091
+      ],
+      "restores": 224,
+      "extraAttentionFrames": 1008,
+      "prefill": true
+    },
+    {
+      "inputs": [
+        198
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 3925,
+      "scoreSHA256": "27a8ab9e4172e9c10ea31a336762411dc6ececdaadc5ccb142adefa8fcb418d9",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 266613,
+      "turn": 0,
+      "context": 17,
+      "supplied": [
+        198
+      ],
+      "restores": 448,
+      "extraAttentionFrames": 1176,
+      "prefill": false
+    },
+    {
+      "inputs": [
+        3925
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 151645,
+      "scoreSHA256": "ac2d3dc3d3ded8dc31221cf2aed902a07e386553e7abbc26730576942fe6bba9",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 266641,
+      "turn": 0,
+      "context": 18,
+      "supplied": [],
+      "restores": 476,
+      "extraAttentionFrames": 1176,
+      "prefill": false
+    },
+    {
+      "inputs": [
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        3838,
+        572,
+        847
+      ],
+      "outputId": null,
+      "checkpointHashes": 3592,
+      "predictionScores": 0,
+      "records": 234256,
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "turn": 1,
+      "context": 26,
+      "supplied": [
+        198,
+        151644,
+        872,
+        198,
+        3838,
+        572,
+        847
+      ],
+      "restores": 504,
+      "extraAttentionFrames": 9408,
+      "prefill": true
+    },
+    {
+      "inputs": [
+        1372,
+        30,
+        422,
+        18667,
+        1172,
+        13,
+        151645,
+        198
+      ],
+      "outputId": null,
+      "checkpointHashes": 3592,
+      "predictionScores": 0,
+      "records": 235824,
+      "scheduleRoot": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "turn": 1,
+      "context": 34,
+      "supplied": [
+        1372,
+        30,
+        422,
+        18667,
+        1172,
+        13,
+        151645,
+        198
+      ],
+      "restores": 728,
+      "extraAttentionFrames": 10752,
+      "prefill": true
+    },
+    {
+      "inputs": [
+        151644,
+        77091,
+        198
+      ],
+      "checkpointHashes": 1347,
+      "predictionScores": 151936,
+      "outputId": 22,
+      "scoreSHA256": "8c2fed1e2a4aac33a41a21e2b6a8bf2e24787444af359d9809add2e5a17db7a7",
+      "scheduleRoot": "5fa7bab6616914dce4d5b108e5c2b64f5907f0f17551ef9c9c4d0cfcc59a6ef4",
+      "records": 274343,
+      "turn": 1,
+      "context": 37,
+      "supplied": [
+        151644,
+        77091,
+        198
+      ],
+      "restores": 952,
+      "extraAttentionFrames": 5544,
+      "prefill": false
+    },
+    {
+      "inputs": [
+        22
+      ],
+      "checkpointHashes": 449,
+      "predictionScores": 151936,
+      "outputId": 151645,
+      "scoreSHA256": "5c1a7a65d898bf545628fb82464e46d48fc6794bbbd09e7fff996e745a1109e0",
+      "scheduleRoot": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 267873,
+      "turn": 1,
+      "context": 38,
+      "supplied": [],
+      "restores": 1036,
+      "extraAttentionFrames": 1848,
+      "prefill": false
+    }
+  ],
+  "generated": [
+    [
+      3925,
+      151645
+    ],
+    [
+      22,
+      151645
+    ]
+  ],
+  "complete": true,
+  "elapsed": 1051.107,
+  "jobRefund": 3456614400,
+  "wireRoot": "0139f322e7d6f10d86f356f898e76bfbf7055a1470c353009d23a57ecda2a6ad",
+  "terminal": "534c4d41303036355d5002007b5bb041ce721e006c9715f1b72d37681be2b83806cb4a70c926fe1c8c867a202df322c6525068f601"
+}

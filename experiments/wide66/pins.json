@@ -1,0 +1,133 @@
+{
+  "embedding": "8bf50006244e4202e229995d5b3504d1da252ae31e5285e7ed09e3ca60f5a4b4",
+  "schedules": [
+    {
+      "positions": 1,
+      "root": "33acf5414f217e58b0c51483c6dca703c8e083bf9e3c50f7e2a319e20e7feec9",
+      "records": 264988
+    },
+    {
+      "positions": 2,
+      "root": "769a0d8d4d5c07cf86b0fce263e2e95cbb911ce2859afd0e6892b8c63a681238",
+      "records": 266416
+    },
+    {
+      "positions": 3,
+      "root": "5fa7bab6616914dce4d5b108e5c2b64f5907f0f17551ef9c9c4d0cfcc59a6ef4",
+      "records": 267844
+    },
+    {
+      "positions": 4,
+      "root": "2aaf21ef87cdc35368ba0e8823b5dfeb6a3d1f8db027fde7c326a87659fd38b6",
+      "records": 269272
+    },
+    {
+      "positions": 5,
+      "root": "e9a37c39c51129219a6da845d99b5bdb90607663f3936ce4def11a8290fbf4a1",
+      "records": 270700
+    },
+    {
+      "positions": 6,
+      "root": "fad0835bc2a5d9b13ebeae3a7829af3648599f37d45654b627f46ce07afd505e",
+      "records": 272128
+    },
+    {
+      "positions": 7,
+      "root": "7f74f6cd6ebbb18e6aaa17f74d165973fdbf1a1faf977f7e75aea3f91315251a",
+      "records": 273556
+    },
+    {
+      "positions": 8,
+      "root": "400d5ec806032a5024ac764d6e2c1f0bd10afa53da0956282e221260dfe97c19",
+      "records": 274984
+    },
+    {
+      "positions": 9,
+      "root": "fa520041286317659925b2e75499c9fcfce40af3b094e3426467ddf79d00cfc2",
+      "records": 276412
+    },
+    {
+      "positions": 10,
+      "root": "990639add4510a331ec7f5b707ddca51f8167d96da5d6123343bfcaef8142b2f",
+      "records": 277840
+    },
+    {
+      "positions": 11,
+      "root": "452bdb179215c9c7dc26d2065d01240c9e3b8d1f6e26aa08619360256824ede6",
+      "records": 279268
+    },
+    {
+      "positions": 12,
+      "root": "805e665a4d0a720554753f59f78bab5ea8953322dbfef40b352d6b8d64ee6416",
+      "records": 280696
+    },
+    {
+      "positions": 13,
+      "root": "de3cf610a951b66b943d1061d142fdea311723c0aaee1e80e7a0b537e225ea10",
+      "records": 282124
+    },
+    {
+      "positions": 14,
+      "root": "c966468391490466e5e8fbc70e8020e3d42b2b1be105f9f55e6178e55ac0b908",
+      "records": 283552
+    },
+    {
+      "positions": 15,
+      "root": "77219f7cf4cf085e7000e2d61ee2935e1c5e76c771f1b3a7798aeb3ff8d9d3dc",
+      "records": 284980
+    },
+    {
+      "positions": 16,
+      "root": "d099f4191721367baebdc7f99a8f5ab9db4ac6dd6aa27fd95e88a5f229040895",
+      "records": 286408
+    },
+    {
+      "positions": 17,
+      "root": "a740523efa767dc78bf298ee1db3c550c06b0322c127c6f1ecc19ced4f4d14a8",
+      "records": 287836
+    },
+    {
+      "positions": 18,
+      "root": "9f730fb687e08f709eb9d0b5bb91b3500e661ba52229f323d95652952e75f9fd",
+      "records": 289264
+    },
+    {
+      "positions": 19,
+      "root": "0441e9362eb07a62a4ce41ef372ae87e7b251558276d611d47161219f2f74210",
+      "records": 290692
+    },
+    {
+      "positions": 20,
+      "root": "6e607f69443aa8cdc72025a88ee0cee53565e69446c1af58a7e043e649b71692",
+      "records": 292120
+    },
+    {
+      "positions": 21,
+      "root": "b515acd6cbd56bd0a8cff009f08d6392f67c7b9d20dc1c521de5b82c6aff82db",
+      "records": 293548
+    },
+    {
+      "positions": 22,
+      "root": "c3651270c624aea8bb5526950abb09620b8fe06f85e20bdf34d3974dfd0e1473",
+      "records": 294976
+    },
+    {
+      "positions": 23,
+      "root": "387f18b81e31b88382b9fee2cd2aaee91778d0b0607e56b61ba269d12ba92dd4",
+      "records": 296404
+    },
+    {
+      "positions": 24,
+      "root": "0128e7d5e2b241644b37097004f61508660350681a3dee07dcb5024eb0e6377a",
+      "records": 297832
+    }
+  ],
+  "rotary": "144f30216279e9be2dd0f406c68cead86fdbe8bba34cd758531cf78f4cafe7fe",
+  "program": "8bf50824cd1c8a54e0bcfdc47b7403f0b50e6e962018f428307f389a69587a71",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "references": {
+    "7": "5257523787cb970c4d636ad917e36efac212ba6c548047d3b364021093258d1c",
+    "9": "6352a265803428815d4dd3ccf96c9192cf365da9729b6a954cff3530255165dc"
+  },
+  "cut": "df823a53e1c6af18491bb50cdba146c817257dd3c952ba95ce78b14d0c77a387"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "solama_stream66"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+
+[dependencies]
+solana-define-syscall = "=5.4.0"

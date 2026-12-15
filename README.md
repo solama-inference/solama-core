@@ -8,6 +8,16 @@
 
 Solana mainnet holds the [V3 model archive](https://solama.tech). All inference experiments here ran locally. The faster chat prototype uses a modified runtime and is outside these benchmarks.
 
+## Can V3 answer the same question differently from memory?
+
+We changed one digit in the first message and kept the follow-up identical. In two signed local LiteSVM tests, V3 replied `OK` in the first turn. When asked for the number, it answered `7` in one run and `9` in the other. The Solana program selected the output tokens and generated both end-of-turn markers. It checked the earlier attention data against the commitments it had computed during the first turn.
+
+![Two short turns per dialogue. CORE 65 used eight model passes and CORE 66 used four. The transaction count fell by 42.80% per dialogue.](experiments/wide66/recall.svg)
+
+**CORE 66 used 1,141,475 signed transactions per dialogue**, down from 1,995,479 in CORE 65. A larger working account let each prompt fit in one pass. The program still consumed a complete weight stream to generate each new token. Two one-token replies are a controlled test of recall. Public chat remains impractical at this cost.
+
+[Review the four-pass experiment](experiments/wide66) · [Review the eight-pass baseline](experiments/chat65) · [How to check the results](EVIDENCE.md)
+
 ## Can four requests share one weight transfer?
 
 In local LiteSVM we ran four short prompts independently, then packed the same four prompts into a single job. The program kept separate attention histories and selected three successive tokens for each prompt. **Batching reduced the total number of signed transactions by 74.45%.** All 12 predictions and all 1,823,232 output scores matched.
@@ -82,7 +92,7 @@ The public harness executes compiled Solana bytecode in LiteSVM. It checks the r
 | Total compute units | 296,105,428,272 |
 | Elapsed time excluding setup | 1,730.387 seconds |
 
-## What it costs
+## What the original CORE 51 run cost
 
 The job consumed 1.447115 test SOL in fees. Closing its temporary account returned 12.6722112 test SOL. Genesis supplied 1,348 weight accounts holding 1,111,813,808 bytes and 7,739.42500992 test SOL. Those balances and provisioning costs are separate from execution fees. This test cannot establish a mainnet price or throughput.
 
