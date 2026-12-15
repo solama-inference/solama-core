@@ -40,12 +40,7 @@ CORE 48 ran all 28 layers of Qwen2.5-1.5B-Instruct in LiteSVM. Given `The native
 
 In a separate comparison on the same two-token prompt, `Deep learning`, preloading the weights reduced calls from 282,707 to 21,783. All 151,936 scores matched. Preloading moved the cost of getting weights into accounts outside the measured job.
 
-The two-turn test checked whether a second message could use information from the first.
-
-| Turn | Prompt | Reply |
-| --- | --- | --- |
-| 1 | `Say blue.` | `Blue.` |
-| 2 | `Repeat.` | `Blue.` |
+The two-turn test checked whether a second message could use information from the first. The [signed inputs](../fixtures/dialog.json) and [token sequences](../benchmarks/dialog.json) let readers inspect the complete experiment.
 
 The program evaluated 27 positions and made six predictions, including two stop tokens. An independent WebAssembly implementation matched all **911,616 scores** and **15,147 checkpoint hashes**. The comparison checked the recorded computation. We did not replay this entire dialogue in a second Solana VM.
 

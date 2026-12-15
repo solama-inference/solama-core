@@ -2,9 +2,9 @@
 
 [![Verification](https://github.com/solama-inference/solama-core/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/solama-inference/solama-core/actions/workflows/verify.yml) · [Research history](docs/RESEARCH.md) · [Evidence guide](EVIDENCE.md) · [Releases](https://github.com/solama-inference/solama-core/releases) · [MIT](LICENSE)
 
-**Can a Solana program run all 28 layers of a 1.5B-parameter language model and remember an earlier message?** We tested Qwen2.5-1.5B-Instruct on a private Agave validator. The program read authenticated weight pages, computed predictions and kept attention state between turns.
+**We ran all 28 layers of a 1.5B-parameter transformer inside a Solana program.** On a private Agave validator, the program authenticated weight pages, computed the next-token scores, selected each token and kept attention state between messages. An independent WebAssembly implementation reproduced all 911,616 scores byte for byte.
 
-![CORE 51 private validator benchmark. Say blue and Repeat both produced Blue. The run took 289,422 transactions.](docs/pipeline.svg)
+![The 28-layer V3 decoder on a private Solana validator. 911,616 prediction scores and 15,147 checkpoint hashes matched.](docs/research.svg)
 
 Solana mainnet holds the [V3 model archive](https://solama.tech). This experiment ran locally. The faster chat prototype uses a modified runtime and is outside this benchmark.
 
