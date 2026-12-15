@@ -2,11 +2,19 @@
 
 [![Verification](https://github.com/solama-inference/solama-core/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/solama-inference/solama-core/actions/workflows/verify.yml) · [Research history](docs/RESEARCH.md) · [Evidence guide](EVIDENCE.md) · [Releases](https://github.com/solama-inference/solama-core/releases) · [MIT](LICENSE)
 
-**We ran all 28 layers of a 1.5B-parameter transformer inside a Solana program.** On a private Agave validator, the program authenticated weight pages, computed the next-token scores, selected each token and kept attention state between messages. An independent WebAssembly implementation reproduced all 911,616 scores byte for byte.
+**A Solana program computed all 28 layers of a 1.5B-parameter transformer on an unmodified private Agave validator.** In CORE 60 the validator began with zero preloaded weight accounts. Signed transactions carried the model fragments. The program checked them, performed the arithmetic and chose the next token.
 
-![The 28-layer V3 decoder on a private Solana validator. 911,616 prediction scores and 15,147 checkpoint hashes matched.](docs/research.svg)
+![Seven input tokens, 28 transformer layers and one next-token prediction. Every score matched the reference.](docs/agave.svg)
 
-Solana mainnet holds the [V3 model archive](https://solama.tech). This experiment ran locally. The faster chat prototype uses a modified runtime and is outside this benchmark.
+Solana mainnet holds the [V3 model archive](https://solama.tech). All inference experiments here ran locally. The faster chat prototype uses a modified runtime and is outside these benchmarks.
+
+## CORE 60 · Zero preloaded weight accounts
+
+For the seven-token prefix `The native token of Solana is`, the program selected ` SOL`. All **151,936 output scores** and **3,927 checkpoint hashes** matched the WebAssembly reference. The private validator finalized 269,664 job transactions.
+
+This removes the need to provision about 1.11 GB of weight accounts. The cost moves to data transfer. A single prediction took around 1.05 GB of signed transactions and 891 seconds on our local setup. Practical conversation remains an open problem.
+
+[Reproduce the experiment](experiments/stream60) · [Check the validator record](experiments/stream60/evidence/agave.json) · [Replay the signed transactions](experiments/stream60#replay-the-signed-validator-run)
 
 ## CORE 59 · 66,528 fewer transactions
 
@@ -20,7 +28,7 @@ In two matched LiteSVM runs, the optimized program used **22.99% fewer transacti
 
 These totals exclude provisioning the model. In a separate shorter run, a private Agave validator finalized 16,855 optimized transactions. [Read the methodology and limitations](docs/BENCHMARK.md) · [Compare measurements](benchmarks/comparison.json)
 
-## Check the evidence
+## Check the original two-turn conversation
 
 With Node.js 24, run these commands from the repository root. The sample needs no dependencies, wallet or network access.
 
@@ -54,6 +62,6 @@ The job consumed 1.447115 test SOL in fees. Closing its temporary account return
 
 ## Research direction
 
-Our next tests focus on reusing verified conversation state and reducing the cost of accessing model weights. A practical chat needs both problems solved. [Read the experiments and open questions](docs/RESEARCH.md).
+Our next tests focus on reducing the size of the working account and the cost of repeated weight transfers. A practical chat needs both problems solved. [Read the experiments and open questions](docs/RESEARCH.md).
 
 Original code is [MIT licensed](LICENSE). Model weights are distributed separately by Qwen. See [model provenance](NOTICE.md) and [security reporting](SECURITY.md).

@@ -13,6 +13,8 @@ Solana mainnet holds the model archive. Every inference experiment below ran loc
 | CORE 51 | Solana program bytecode (sBPF) on a private Agave validator | The program computed all 28 V3 layers and chose the output tokens across two turns. |
 | CORE 52 and 58 | A custom native handler in a local copy of Agave | The modified engine could run and replay signed conversations on one machine. |
 | CORE 53–57 | A mix of local model execution, proof generation and Solana verifier programs | Each check covers a particular claim, from a token ranking to a disputed computation step. |
+| CORE 59 | Optimized sBPF in LiteSVM and a shorter validator run | Larger pages and integer arithmetic reduce the number of signed instructions. |
+| CORE 60 | Streaming sBPF decoder | The program accepts authenticated weight fragments inside transactions and processes all input positions together. |
 
 The following milestones are selected experiments. CORE numbers identify research iterations. V1, V2 and V3 identify model generations.
 
@@ -77,6 +79,12 @@ The **4.91008512 test SOL** returned in one CORE 56 run funded temporary storage
 ## CORE 59 · Returning to ordinary Solana bytecode
 
 We optimized the V3 arithmetic and changed the weight page layout. Two comparable LiteSVM runs used 289,422 and 222,894 transactions. The scores and intermediate checkpoint hashes still matched the independent reference. This is a 22.99% reduction for the fixed dialogue. The [comparison](BENCHMARK.md) separates these results from a shorter run on a private Agave validator.
+
+## CORE 60 · Feeding the decoder through transaction instructions
+
+The [streaming experiment](../experiments/stream60) combines weight delivery with model computation. A bounded queue tolerates reordered arrivals. The program authenticates a fragment when it consumes it, then updates the working account. The tests include two separate inputs and a continuation in which the program consumes its own previous prediction.
+
+The seven-position experiment used 269,632 signed transactions with zero preloaded model accounts in LiteSVM. The data-transfer cost returns for each new prediction. Earlier streaming experiments separated data uploads from subsequent compute calls.
 
 ## Next experiments
 

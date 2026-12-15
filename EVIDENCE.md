@@ -1,4 +1,12 @@
-# Checking the two-turn conversation
+# Evidence guide
+
+| Experiment | How to check it |
+| --- | --- |
+| CORE 60 · Weight fragments delivered in the job transactions | [Rebuild and replay the signed run](experiments/stream60#replay-the-signed-validator-run) |
+| CORE 59 · Optimized two-turn decoder | [Compare the measured runs](docs/BENCHMARK.md) |
+| CORE 51 · Original two-turn capture | Follow the instructions below. |
+
+## Checking the two-turn conversation
 
 CORE 51 recorded a private Agave 4.4.2 run with eight ticks per slot. The inputs were “Say blue.” and “Repeat.” The recorded replies were both “Blue.” Each turn generated three IDs, including an end marker.
 

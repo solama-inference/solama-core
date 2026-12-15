@@ -1,0 +1,47 @@
+{
+  "embedding": "8bf50006244e4202e229995d5b3504d1da252ae31e5285e7ed09e3ca60f5a4b4",
+  "schedules": [
+    {
+      "positions": 1,
+      "root": "525676e46f5c8da6dde7b73274da7c7287d713e7c15049002087883bb1618a72",
+      "records": 262230
+    },
+    {
+      "positions": 2,
+      "root": "bad6f1c0bf6ade7fbc2268ffa2e89e025b4e3cad791f5151bc5df369db50e039",
+      "records": 263462
+    },
+    {
+      "positions": 3,
+      "root": "c6022f05ad1ac0b5d1a073da072471741911b7a6ed12d6ce063c0cb8d22fc884",
+      "records": 264694
+    },
+    {
+      "positions": 4,
+      "root": "7edaf5396f4f26917dadf5c7f72ac449f237b9622df2b9baa0b747242dfe1cac",
+      "records": 265926
+    },
+    {
+      "positions": 5,
+      "root": "3352e414cc53695d284e1574fd65f3645f0d22a8319c5dbb531f15c3f98a7532",
+      "records": 267158
+    },
+    {
+      "positions": 6,
+      "root": "6d5d8ff42bde12242be791ac63552e1189a6cdf12a756520b02cebef33c2e677",
+      "records": 268390
+    },
+    {
+      "positions": 7,
+      "root": "0e3284c44162ab1bcd456213207e2e117a0f34663ed77a51db9105adec2aee49",
+      "records": 269622
+    },
+    {
+      "positions": 8,
+      "root": "b5047b83e580dfbb9d603dd0c0881600e83e1109a802490a42503de6df50eec4",
+      "records": 270854
+    }
+  ],
+  "rotary": "6bfd2bd7f0dd8e150862fc8c58dd57c18e6c0adb79a9ffcb6b1f3fe1f3c4cbcd",
+  "program": "f059e6e574d5aeb745534eba8cd06d1038aebf67aa44877a9275363fe35d3762"
+}

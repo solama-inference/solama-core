@@ -1,0 +1,38 @@
+{
+  "program": "f059e6e574d5aeb745534eba8cd06d1038aebf67aa44877a9275363fe35d3762",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "window": 32,
+  "jobBytes": 1097168,
+  "deposit": 7637180160,
+  "total": 269632,
+  "peak": 1287608,
+  "units": 62906776189,
+  "fees": 1348165000,
+  "wireBytes": 1051559818,
+  "maxWire": 4045,
+  "queued": 1,
+  "results": [
+    {
+      "inputs": [
+        785,
+        9867,
+        3950,
+        315,
+        11473,
+        3362,
+        374
+      ],
+      "checkpointHashes": 3927,
+      "predictionScores": 151936,
+      "outputId": 35923,
+      "scoreSHA256": "45a75ede12645dcdee043ce6748958363a40c783ff9bbba31c2985e51de7bbc8",
+      "scheduleRoot": "0e3284c44162ab1bcd456213207e2e117a0f34663ed77a51db9105adec2aee49",
+      "records": 269629
+    }
+  ],
+  "mode": "LiteSVM",
+  "complete": true,
+  "elapsed": 162.557,
+  "wireRoot": "d749e73ceb1256361165c62134c49b80ff9602210561a9528ff8591e44fe14a2",
+  "jobRefund": 7637180160
+}
