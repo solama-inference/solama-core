@@ -8,6 +8,16 @@
 
 Solana mainnet holds the [V3 model archive](https://solama.tech). All inference experiments here ran locally. The faster chat prototype uses a modified runtime and is outside these benchmarks.
 
+## How much computation can we remove from the same conversation?
+
+We held the model, prompts, four passes and working account constant. CORE 67 changed how the program multiplies quantized weights, evaluates activations and schedules attention. Across the two local LiteSVM dialogues it consumed **32.36% fewer compute units**. All eight output tokens and the digests of all 1,215,488 output scores matched CORE 66.
+
+![Fewer compute units for the same V3 dialogue. The transaction count fell by only 1.91%.](experiments/math67/compute.svg)
+
+The program still needs the same model pages. Fewer attention instructions saved 21,840 signed transactions per dialogue, bringing the total to 1,119,635. This gap between computation and transaction count is why affordable public chat remains an open problem.
+
+[Check the signed runs](experiments/math67) · [Inspect the arithmetic tests](experiments/math67/check_nonlinear.rs)
+
 ## Can V3 answer the same question differently from memory?
 
 We changed one digit in the first message and kept the follow-up identical. In two signed local LiteSVM tests, V3 replied `OK` in the first turn. When asked for the number, it answered `7` in one run and `9` in the other. The Solana program selected the output tokens and generated both end-of-turn markers. It checked the earlier attention data against the commitments it had computed during the first turn.

@@ -20,6 +20,7 @@ Solana mainnet holds the model archive. Every inference experiment below ran loc
 | CORE 63 | Authenticated attention state in LiteSVM | The program consumes its previous prediction and checks earlier keys and values against commitments it made itself. |
 | CORE 64 | Three steps in LiteSVM and the first step on private Agave | Each session keeps its own history and vocabulary scores. The weight stream serves all four. |
 | CORE 65 and 66 | Two controlled conversations per schedule in local LiteSVM | Changing an earlier digit changes the answer to the same follow-up. A wider prompt pass reduces the number of times the client sends the model. |
+| CORE 67 | Matched local LiteSVM dialogues | Integer arithmetic and fewer attention continuations reduce the compute meter while preserving the predictions. |
 
 The following milestones are selected experiments. CORE numbers identify research iterations. V1, V2 and V3 identify model generations.
 
@@ -124,6 +125,12 @@ In the [eight-pass experiment](../experiments/chat65), the first message contain
 In the [four-pass experiment](../experiments/wide66), a 19-position working area held an entire prompt. This removed four partial passes, saving 854,004 signed transactions per conversation. The working account grew from 496,512 to 808,912 bytes. Both versions processed the same 38 positions. Each produced matching digests for all four vocabulary vectors and passed 17,062 intermediate checks per dialogue.
 
 These experiments start with no weight accounts. Each pass sends the required quantized model fragments again. CORE 51 instead used weight accounts supplied at genesis. The difference in setup and the different prompts prevent a direct comparison of per-conversation transaction counts.
+
+## CORE 67 · Computation and transaction count move differently
+
+The [paired comparison](../experiments/math67) keeps both conversations, packet streams and the size of the working account unchanged. Faster arithmetic reduced the work done inside each model pass. A revised attention schedule removed 21,840 continuation packets, totaling 4,892,160 bytes per dialogue. That is only about 0.12% of the original wire volume.
+
+We compared the new exponential routine against the previous binary64 implementation on 553,648,128 binary32 inputs. Those comparisons test agreement with that implementation over the fast path and neighboring exponent ranges. Both end-to-end runs separately checked the vocabulary scores, intermediate states and refunds.
 
 ## Next experiments
 
